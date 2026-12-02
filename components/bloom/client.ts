@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { BLOOM_LANG_KEY, type BloomLang } from "@/lib/bloom/i18n";
+import { isPicture } from "@/lib/bloom/pictures";
+import { templatePictureFor } from "@/lib/bloom/templates";
 
 export type BloomStep = {
   id?: string;
@@ -8,6 +10,7 @@ export type BloomStep = {
   textAr: string;
   photoId: string | null;
   audioId: string | null;
+  picture: string | null;
   skipped: boolean;
 };
 
@@ -28,6 +31,12 @@ export const mediaUrl = (id: string) => `/api/bloom/media/${encodeURIComponent(i
 
 export function titleIn(r: Pick<BloomRoutine, "title" | "titleAr">, lang: BloomLang) {
   return lang === "ar" ? r.titleAr || r.title : r.title || r.titleAr;
+}
+
+/** The step's picture: saved choice, else the matching starter-template picture. */
+export function pictureOf(s: Pick<BloomStep, "picture" | "text" | "textAr">, templateKey: string | null): string | null {
+  if (isPicture(s.picture)) return s.picture;
+  return templatePictureFor(templateKey, s.text, s.textAr);
 }
 
 export function stepIn(s: Pick<BloomStep, "text" | "textAr">, lang: BloomLang) {

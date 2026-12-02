@@ -6,7 +6,8 @@ import { useCallback, useEffect, useState } from "react";
 import { dirOf, t } from "@/lib/bloom/i18n";
 import { BLOOM_TEMPLATES } from "@/lib/bloom/templates";
 import LangToggle from "./LangToggle";
-import { api, mediaUrl, titleIn, useBloomLang, type BloomRoutine } from "./client";
+import { PICTURE_CREDIT, pictureUrl } from "@/lib/bloom/pictures";
+import { api, mediaUrl, pictureOf, titleIn, useBloomLang, type BloomRoutine } from "./client";
 
 export default function BloomHome() {
   const { status } = useSession();
@@ -123,15 +124,22 @@ export default function BloomHome() {
               <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                 {routines.map((r) => {
                   const cover = r.steps.find((s) => s.photoId)?.photoId;
+                  const coverPic =
+                    BLOOM_TEMPLATES.find((x) => x.key === r.templateKey)?.cover ||
+                    r.steps.map((s) => pictureOf(s, r.templateKey)).find(Boolean) ||
+                    null;
                   const active = r.steps.filter((s) => !s.skipped).length;
                   return (
                     <li key={r.id} className={`${card} p-4 flex gap-4`}>
-                      <div className="w-20 h-20 shrink-0 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden flex items-center justify-center text-3xl">
+                      <div className="w-20 h-20 shrink-0 rounded-xl bg-white overflow-hidden flex items-center justify-center text-3xl">
                         {cover ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={mediaUrl(cover)} alt="" className="w-full h-full object-cover" />
+                        ) : coverPic ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={pictureUrl(coverPic)} alt="" className="w-16 h-16" />
                         ) : (
-                          <span aria-hidden>{BLOOM_TEMPLATES.find((x) => x.key === r.templateKey)?.icon || "🌱"}</span>
+                          <span aria-hidden>🌱</span>
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -172,7 +180,8 @@ export default function BloomHome() {
                     onClick={() => create({ templateKey: tpl.key }, tpl.key)}
                     className={`${card} w-full h-full p-4 text-start hover:border-emerald-400 disabled:opacity-60`}
                   >
-                    <span className="text-3xl" aria-hidden>{tpl.icon}</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={pictureUrl(tpl.cover)} alt="" className="w-14 h-14 rounded-lg bg-white p-1" />
                     <span className="mt-2 block font-semibold text-slate-900 dark:text-white">{tpl.title[lang]}</span>
                     <span className="block text-sm text-slate-500 dark:text-slate-400">{tpl.steps.length} {L.steps}</span>
                   </button>
@@ -195,6 +204,7 @@ export default function BloomHome() {
           <section className={`${card} mt-12 p-5`}>
             <h2 className="font-semibold text-slate-900 dark:text-white">{L.privacyTitle}</h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{L.privacyBody}</p>
+            <p className="mt-2 text-xs text-slate-500">{PICTURE_CREDIT}</p>
             <button type="button" disabled={!!busy} onClick={deleteAll} className="mt-3 text-sm text-red-700 dark:text-red-400 underline">
               {L.deleteAll}
             </button>

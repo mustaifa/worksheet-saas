@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isPicture } from "@/lib/bloom/pictures";
 import { prisma } from "@/lib/prisma";
 import {
   audit, badRequest, cleanText, deleteOrphanMedia, getParentId, MAX_STEPS, notFound, routineInclude, unauthorized,
@@ -17,7 +18,7 @@ export async function GET(_req: Request, { params }: Params) {
   return NextResponse.json({ routine });
 }
 
-type IncomingStep = { text?: unknown; textAr?: unknown; photoId?: unknown; audioId?: unknown; skipped?: unknown };
+type IncomingStep = { text?: unknown; textAr?: unknown; photoId?: unknown; audioId?: unknown; picture?: unknown; skipped?: unknown };
 
 /** Save the whole routine: title, child and the ordered list of steps. */
 export async function PUT(req: Request, { params }: Params) {
@@ -60,6 +61,7 @@ export async function PUT(req: Request, { params }: Params) {
     textAr: cleanText(s.textAr),
     photoId: pick(s.photoId, "photo"),
     audioId: pick(s.audioId, "audio"),
+    picture: isPicture(s.picture) ? s.picture : null,
     skipped: s.skipped === true,
   }));
 

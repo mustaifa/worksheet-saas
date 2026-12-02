@@ -269,6 +269,7 @@ model BloomStep {
   textAr    String  @default("")
   photoId   String?
   audioId   String?
+  picture   String? // key from lib/bloom/pictures.ts, shown when there is no family photo
   skipped   Boolean @default(false)
 
   routine BloomRoutine @relation(fields: [routineId], references: [id], onDelete: Cascade)

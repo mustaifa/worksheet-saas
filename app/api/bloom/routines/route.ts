@@ -52,7 +52,7 @@ export async function POST(req: Request) {
         templateKey: src.templateKey,
         steps: {
           create: src.steps.map((s, i) => ({
-            position: i, text: s.text, textAr: s.textAr, photoId: s.photoId, audioId: s.audioId, skipped: s.skipped,
+            position: i, text: s.text, textAr: s.textAr, photoId: s.photoId, audioId: s.audioId, picture: s.picture, skipped: s.skipped,
           })),
         },
       },
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
       titleAr: template ? template.title.ar : "روتيني",
       templateKey: template?.key ?? null,
       steps: {
-        create: (template?.steps ?? [{ en: "", ar: "" }]).map((s, i) => ({ position: i, text: s.en, textAr: s.ar })),
+        create: (template?.steps ?? [{ en: "", ar: "", pic: "" }]).map((s, i) => ({ position: i, text: s.en, textAr: s.ar, picture: s.pic || null })),
       },
     },
     include: routineInclude,

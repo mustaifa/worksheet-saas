@@ -4,8 +4,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { dirOf, t, type BloomLang } from "@/lib/bloom/i18n";
 import LangToggle from "./LangToggle";
+import PicturePicker from "./PicturePicker";
+import StepVisual from "./StepVisual";
 import {
-  api, compressPhoto, MAX_RECORD_MS, mediaUrl, pickAudioType, uploadMedia, useBloomLang,
+  api, compressPhoto, MAX_RECORD_MS, mediaUrl, pickAudioType, pictureOf, uploadMedia, useBloomLang,
   type BloomChild, type BloomRoutine, type BloomStep,
 } from "./client";
 
@@ -24,7 +26,12 @@ export default function RoutineEditor({ id }: { id: string }) {
 
   useEffect(() => {
     api<{ routine: BloomRoutine }>(`/api/bloom/routines/${id}`)
-      .then((d) => setRoutine(d.routine))
+      .then((d) =>
+        setRoutine({
+          ...d.routine,
+          steps: d.routine.steps.map((st) => ({ ...st, picture: pictureOf(st, d.routine.templateKey) })),
+        }),
+      )
       .catch((e) => setError((e as Error).message));
     api<{ children: BloomChild[] }>("/api/bloom/children")
       .then((d) => setChildren(d.children))
@@ -65,7 +72,7 @@ export default function RoutineEditor({ id }: { id: string }) {
   function addStep() {
     setRoutine((r) =>
       r && r.steps.length < 20
-        ? { ...r, steps: [...r.steps, { text: "", textAr: "", photoId: null, audioId: null, skipped: false }] }
+        ? { ...r, steps: [...r.steps, { text: "", textAr: "", photoId: null, audioId: null, picture: null, skipped: false }] }
         : r,
     );
     setDirty(true);
@@ -83,7 +90,7 @@ export default function RoutineEditor({ id }: { id: string }) {
           title: routine.title,
           titleAr: routine.titleAr,
           childId: routine.childId,
-          steps: routine.steps.map(({ text, textAr, photoId, audioId, skipped }) => ({ text, textAr, photoId, audioId, skipped })),
+          steps: routine.steps.map(({ text, textAr, photoId, audioId, picture, skipped }) => ({ text, textAr, photoId, audioId, picture, skipped })),
         }),
       });
       setRoutine(d.routine);
@@ -157,6 +164,7 @@ export default function RoutineEditor({ id }: { id: string }) {
             step={s}
             L={L}
             lang={lang}
+            templateKey={routine.templateKey}
             onChange={(c) => patchStep(i, c)}
             onMove={(d) => move(i, d)}
             onRemove={() => removeStep(i)}
@@ -190,13 +198,14 @@ export default function RoutineEditor({ id }: { id: string }) {
 }
 
 function StepCard({
-  index, total, step, L, lang, onChange, onMove, onRemove, onError,
+  index, total, step, L, lang, templateKey, onChange, onMove, onRemove, onError,
 }: {
   index: number;
   total: number;
   step: BloomStep;
   L: Dict;
   lang: BloomLang;
+  templateKey: string | null;
   onChange: (c: Partial<BloomStep>) => void;
   onMove: (d: -1 | 1) => void;
   onRemove: () => void;
@@ -205,6 +214,7 @@ function StepCard({
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [recording, setRecording] = useState(false);
+  const [picking, setPicking] = useState(false);
   const recRef = useRef<MediaRecorder | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -281,13 +291,8 @@ function StepCard({
 
       <div className="mt-3 flex flex-col sm:flex-row gap-4">
         <div className="w-full sm:w-40 shrink-0">
-          <div className="aspect-square rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden flex items-center justify-center text-slate-400 text-4xl">
-            {step.photoId ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={mediaUrl(step.photoId)} alt="" className="w-full h-full object-cover" />
-            ) : (
-              <span aria-hidden>📷</span>
-            )}
+          <div className="aspect-square rounded-xl bg-white dark:bg-slate-100 overflow-hidden flex items-center justify-center border border-slate-200">
+            <StepVisual step={step} templateKey={null} number={index + 1} numberClass="text-5xl font-bold text-slate-300" />
           </div>
           <input ref={fileRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
           <div className="mt-2 flex flex-wrap gap-1">
@@ -297,7 +302,22 @@ function StepCard({
             {step.photoId && (
               <button type="button" className={small} onClick={() => onChange({ photoId: null })}>{L.removePhoto}</button>
             )}
+            <button type="button" className={small} onClick={() => setPicking(true)}>🎨 {L.choosePicture}</button>
+            {step.picture && !step.photoId && (
+              <button type="button" className={small} onClick={() => onChange({ picture: null })}>{L.removePicture}</button>
+            )}
           </div>
+          {step.photoId && step.picture && <p className="mt-1 text-xs text-slate-500">{L.photoFirst}</p>}
+          {picking && (
+            <PicturePicker
+              lang={lang}
+              title={L.pictureTitle}
+              closeLabel={L.close}
+              current={step.picture}
+              onPick={(key) => { onChange({ picture: key }); setPicking(false); }}
+              onClose={() => setPicking(false)}
+            />
+          )}
         </div>
 
         <div className="flex-1 space-y-3">

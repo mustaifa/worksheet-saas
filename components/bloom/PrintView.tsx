@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { dirOf, t } from "@/lib/bloom/i18n";
-import { api, mediaUrl, titleIn, useBloomLang, type BloomRoutine } from "./client";
+import { api, titleIn, useBloomLang, type BloomRoutine } from "./client";
+import StepVisual from "./StepVisual";
+import { PICTURE_CREDIT } from "@/lib/bloom/pictures";
 
 type Show = "en" | "ar" | "both";
 
@@ -70,13 +72,8 @@ export default function PrintView({ id }: { id: string }) {
             <div className="flex items-center gap-2">
               <span className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold shrink-0">{i + 1}</span>
             </div>
-            <div className="mt-2 aspect-square rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center">
-              {s.photoId ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={mediaUrl(s.photoId)} alt="" className="w-full h-full object-cover" />
-              ) : (
-                <span className="text-5xl text-slate-300 font-bold" aria-hidden>{i + 1}</span>
-              )}
+            <div className="mt-2 aspect-square rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center">
+              <StepVisual step={s} templateKey={routine.templateKey} number={i + 1} numberClass="text-5xl text-slate-300 font-bold" />
             </div>
             {(show === "en" || show === "both") && s.text && (
               <p dir="ltr" lang="en" className="mt-2 text-lg font-semibold text-center">{s.text}</p>
@@ -87,7 +84,7 @@ export default function PrintView({ id }: { id: string }) {
           </li>
         ))}
       </ol>
-      <p className="mt-6 text-center text-xs text-slate-400">Aethel Bloom · aethelsystems.com</p>
+      <p className="mt-6 text-center text-xs text-slate-400">Aethel Bloom · aethelsystems.com · {PICTURE_CREDIT}</p>
     </main>
   );
 }

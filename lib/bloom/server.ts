@@ -75,7 +75,7 @@ export async function deleteOrphanMedia(parentId: string, mediaIds: (string | nu
 export const routineInclude = {
   steps: {
     orderBy: { position: "asc" as const },
-    select: { id: true, position: true, text: true, textAr: true, photoId: true, audioId: true, skipped: true },
+    select: { id: true, position: true, text: true, textAr: true, photoId: true, audioId: true, picture: true, skipped: true },
   },
   child: { select: { id: true, name: true, avatar: true, language: true } },
 };

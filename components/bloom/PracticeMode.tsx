@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { dirOf, t, type BloomLang } from "@/lib/bloom/i18n";
 import { api, mediaUrl, stepIn, titleIn, useBloomLang, type BloomRoutine } from "./client";
+import StepVisual from "./StepVisual";
 
 /**
  * Child practice mode: one large photo and one instruction per screen.
@@ -93,15 +94,17 @@ export default function PracticeMode({ id }: { id: string }) {
           </p>
           <section className="flex-1 flex flex-col items-center justify-center gap-4 px-4 py-2">
             <div
-              className="w-full aspect-square rounded-3xl bg-white dark:bg-slate-900 overflow-hidden flex items-center justify-center shadow-sm"
+              className="w-full aspect-square rounded-3xl bg-white overflow-hidden flex items-center justify-center shadow-sm"
               style={{ maxWidth: "min(28rem, 42vh)" }}
             >
-              {step.photoId ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={mediaUrl(step.photoId)} alt={stepIn(step, activeLang)} className="w-full h-full object-cover" />
-              ) : (
-                <span className="text-8xl font-bold text-slate-300 dark:text-slate-600" aria-hidden>{i + 1}</span>
-              )}
+              <StepVisual
+                step={step}
+                templateKey={routine.templateKey}
+                number={i + 1}
+                alt={stepIn(step, activeLang)}
+                pictureClass="w-4/5 h-4/5 object-contain"
+                numberClass="text-8xl font-bold text-slate-300 dark:text-slate-600"
+              />
             </div>
             <p className="text-2xl sm:text-4xl font-bold text-center leading-snug max-w-xl">{stepIn(step, activeLang)}</p>
             {step.audioId && (
