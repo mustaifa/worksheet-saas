@@ -19,6 +19,7 @@ const PUBLIC_LINKS: NavItem[] = [
   { href: "/parents", label: "Parents" },
   { href: "/students", label: "Students" },
   { href: "/chess", label: "Chess" },
+  { href: "/bloom", label: "Bloom" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -26,6 +27,7 @@ const PUBLIC_LINKS: NavItem[] = [
 const APP_LINKS: NavItem[] = ([
   { href: "/dashboard", label: "Create worksheet" },
   { href: "/dashboard/family", label: "Family" },
+  { href: "/bloom", label: "Bloom" },
   { href: "/chess", label: "Chess" },
   { href: "/dashboard/tutor", label: "Homework help" },
   { href: "/worksheets", label: "Library" },

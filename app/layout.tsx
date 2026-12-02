@@ -64,7 +64,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ]}
         />
         <Providers>{children}</Providers>
-        <Analytics />
+        {/* Vercel Analytics only works on Vercel; skip it elsewhere (e.g. Hostinger). */}
+        {process.env.VERCEL ? <Analytics /> : null}
         <GoogleAnalytics />
       </body>
     </html>

@@ -5,7 +5,7 @@ import { getToken } from "next-auth/jwt";
  * - Signed-in users opening the home page go straight to their dashboard
  *   (add ?home=1 to see the public home page anyway). Visitors and search
  *   engines aren't signed in, so they still get the public home page.
- * - Dashboard and admin pages need an account: visitors are sent to log in
+ * - Dashboard, admin and Bloom routine pages need an account: visitors are sent to log in
  *   and brought back to the page they wanted afterwards.
  */
 export async function middleware(req: NextRequest) {
@@ -26,5 +26,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/dashboard/:path*", "/admin/:path*"],
+  matcher: ["/", "/dashboard/:path*", "/admin/:path*", "/bloom/r/:path*"],
 };

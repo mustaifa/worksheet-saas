@@ -1,0 +1,148 @@
+/** Aethel Bloom interface wording, English and Arabic. */
+export type BloomLang = "en" | "ar";
+
+const en = {
+  brand: "Aethel Bloom",
+  tagline: "Every small step is progress.",
+  intro:
+    "Turn everyday routines into calm, step-by-step picture guides, using your own photos and your own voice. Practise together at home, between therapy sessions.",
+  notTherapy:
+    "Bloom supports practice at home. It does not replace therapists, teachers or medical advice, and it never asks for a diagnosis.",
+  signInCta: "Sign in to start",
+  signUpCta: "Create a free account",
+  myRoutines: "My routines",
+  noRoutines: "No routines yet. Start from a ready-made one below, or make your own.",
+  startFrom: "Start from a ready-made routine",
+  blankRoutine: "Blank routine",
+  newRoutine: "New routine",
+  practice: "Practise",
+  edit: "Edit",
+  print: "Print",
+  duplicate: "Duplicate",
+  delete: "Delete",
+  steps: "steps",
+  back: "Back",
+  next: "Next",
+  done: "Done",
+  wellDone: "All done! Well done.",
+  again: "Start again",
+  exit: "Exit",
+  hearIt: "Play",
+  titleEn: "Title (English)",
+  titleAr: "Title (Arabic)",
+  stepEn: "Instruction (English)",
+  stepAr: "Instruction (Arabic)",
+  addStep: "Add step",
+  addPhoto: "Add photo",
+  changePhoto: "Change photo",
+  removePhoto: "Remove photo",
+  record: "Record voice",
+  stopRecording: "Stop",
+  reRecord: "Record again",
+  removeVoice: "Remove voice",
+  recording: "Recording… (max 15 seconds)",
+  moveUp: "Move up",
+  moveDown: "Move down",
+  skip: "Skip this step",
+  unskip: "Use this step",
+  skipped: "Skipped",
+  removeStep: "Remove step",
+  save: "Save",
+  saving: "Saving…",
+  saved: "Saved",
+  forChild: "For",
+  anyChild: "Any child",
+  language: "Language",
+  confirmDelete: "Delete this routine and its photos and voice clips? This cannot be undone.",
+  privacyTitle: "Your family's data",
+  privacyBody:
+    "Photos and voice clips are compressed on your phone and stored privately. Only you can see them. No ads, no tracking on these pages.",
+  deleteAll: "Delete all my Bloom data",
+  confirmDeleteAll: "Delete ALL your Bloom routines, photos and voice clips? This cannot be undone.",
+  deletedAll: "All Bloom data deleted.",
+  uploadError: "Could not save that file. Please try a smaller photo or a shorter clip.",
+  micError: "Microphone not available. Please allow microphone access.",
+  loading: "Loading…",
+  printHint: "Use your browser's Print, then choose a printer or Save as PDF.",
+  stepOf: (n: number, total: number) => `Step ${n} of ${total}`,
+};
+
+type Dict = typeof en;
+
+const ar: Dict = {
+  brand: "إيثل بلوم",
+  tagline: "كل خطوة صغيرة تقدّم.",
+  intro:
+    "حوّل الروتين اليومي إلى خطوات مصوّرة هادئة، بصورك أنت وبصوتك أنت. تدرّبوا معًا في البيت بين جلسات العلاج.",
+  notTherapy:
+    "بلوم يساعدك على التدريب في البيت، ولا يحلّ محل المعالجين أو المعلمين أو الاستشارة الطبية، ولا يطلب أي تشخيص.",
+  signInCta: "سجّل الدخول للبدء",
+  signUpCta: "أنشئ حسابًا مجانيًا",
+  myRoutines: "روتيناتي",
+  noRoutines: "لا توجد روتينات بعد. ابدأ بروتين جاهز من الأسفل أو أنشئ روتينك الخاص.",
+  startFrom: "ابدأ بروتين جاهز",
+  blankRoutine: "روتين فارغ",
+  newRoutine: "روتين جديد",
+  practice: "تدرّب",
+  edit: "تعديل",
+  print: "طباعة",
+  duplicate: "نسخ",
+  delete: "حذف",
+  steps: "خطوات",
+  back: "السابق",
+  next: "التالي",
+  done: "تمّ",
+  wellDone: "أحسنت! انتهيت.",
+  again: "ابدأ من جديد",
+  exit: "خروج",
+  hearIt: "استمع",
+  titleEn: "العنوان (بالإنجليزية)",
+  titleAr: "العنوان (بالعربية)",
+  stepEn: "التعليمات (بالإنجليزية)",
+  stepAr: "التعليمات (بالعربية)",
+  addStep: "أضف خطوة",
+  addPhoto: "أضف صورة",
+  changePhoto: "غيّر الصورة",
+  removePhoto: "احذف الصورة",
+  record: "سجّل صوتك",
+  stopRecording: "إيقاف",
+  reRecord: "سجّل مرة أخرى",
+  removeVoice: "احذف التسجيل",
+  recording: "جارٍ التسجيل… (15 ثانية كحد أقصى)",
+  moveUp: "إلى الأعلى",
+  moveDown: "إلى الأسفل",
+  skip: "تخطَّ هذه الخطوة",
+  unskip: "استخدم هذه الخطوة",
+  skipped: "متخطّاة",
+  removeStep: "احذف الخطوة",
+  save: "حفظ",
+  saving: "جارٍ الحفظ…",
+  saved: "تم الحفظ",
+  forChild: "لـ",
+  anyChild: "أي طفل",
+  language: "اللغة",
+  confirmDelete: "هل تريد حذف هذا الروتين مع صوره وتسجيلاته؟ لا يمكن التراجع عن ذلك.",
+  privacyTitle: "بيانات عائلتك",
+  privacyBody:
+    "تُضغط الصور والتسجيلات على هاتفك وتُحفظ بشكل خاص، ولا يراها أحد غيرك. لا إعلانات ولا تتبّع في هذه الصفحات.",
+  deleteAll: "احذف كل بياناتي في بلوم",
+  confirmDeleteAll: "هل تريد حذف كل روتينات بلوم والصور والتسجيلات؟ لا يمكن التراجع عن ذلك.",
+  deletedAll: "تم حذف كل بيانات بلوم.",
+  uploadError: "تعذّر حفظ الملف. جرّب صورة أصغر أو تسجيلًا أقصر.",
+  micError: "الميكروفون غير متاح. يرجى السماح بالوصول إلى الميكروفون.",
+  loading: "جارٍ التحميل…",
+  printHint: "استخدم أمر الطباعة في المتصفح، ثم اختر طابعة أو احفظ كملف PDF.",
+  stepOf: (n: number, total: number) => `الخطوة ${n} من ${total}`,
+};
+
+export const BLOOM_DICT: Record<BloomLang, Dict> = { en, ar };
+
+export function t(lang: BloomLang) {
+  return BLOOM_DICT[lang] || en;
+}
+
+export function dirOf(lang: BloomLang) {
+  return lang === "ar" ? "rtl" : "ltr";
+}
+
+export const BLOOM_LANG_KEY = "bloom-lang";
