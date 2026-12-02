@@ -40,6 +40,11 @@ model User {
   whiteboards            Whiteboard[]
   customWorksheets       CustomWorksheet[]
   scannedWorksheets ScannedWorksheet[]
+
+  // Aethel Bloom
+  bloomRoutines          BloomRoutine[]
+  bloomMedia             BloomMedia[]
+  bloomAudit             BloomAuditLog[]
 }
 
 model ChildProfile {
@@ -50,11 +55,15 @@ model ChildProfile {
   pin          String?  // optional 4-digit PIN, just to prevent siblings mixing up profiles on a shared device — not real auth
   gradeDefault Int      @default(3)
   createdAt    DateTime @default(now())
+  // Aethel Bloom (optional, parent-provided)
+  language     String   @default("en") // "en" | "ar"
+  interests    String[] @default([])
 
   parent       User               @relation(fields: [parentId], references: [id], onDelete: Cascade)
   rewardItems  RewardItem[]
   attempts     ChallengeAttempt[]
   claims       RewardClaim[]
+  bloomRoutines BloomRoutine[]
 
   @@index([parentId])
 }
@@ -228,4 +237,71 @@ model ChessMatch {
   result     String?  // "white:checkmate", "black:resignation", "draw:stalemate", …
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
+}
+
+// ─── Aethel Bloom ────────────────────────────────────────────────────────────
+// Visual routines a parent builds for their child, with the family's own
+// photos and voice clips. Media bytes live in Postgres (compressed in the
+// browser first) and are only ever served to the parent who owns them.
+
+model BloomRoutine {
+  id          String   @id @default(cuid())
+  parentId    String
+  childId     String?
+  title       String
+  titleAr     String   @default("")
+  templateKey String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  parent User          @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child  ChildProfile? @relation(fields: [childId], references: [id], onDelete: SetNull)
+  steps  BloomStep[]
+
+  @@index([parentId])
+}
+
+model BloomStep {
+  id        String  @id @default(cuid())
+  routineId String
+  position  Int
+  text      String  @default("")
+  textAr    String  @default("")
+  photoId   String?
+  audioId   String?
+  skipped   Boolean @default(false)
+
+  routine BloomRoutine @relation(fields: [routineId], references: [id], onDelete: Cascade)
+  photo   BloomMedia?  @relation("BloomStepPhoto", fields: [photoId], references: [id], onDelete: SetNull)
+  audio   BloomMedia?  @relation("BloomStepAudio", fields: [audioId], references: [id], onDelete: SetNull)
+
+  @@index([routineId])
+}
+
+model BloomMedia {
+  id        String   @id @default(cuid())
+  parentId  String
+  kind      String // "photo" | "audio"
+  mime      String
+  data      Bytes
+  sizeBytes Int
+  createdAt DateTime @default(now())
+
+  parent      User        @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  photoSteps  BloomStep[] @relation("BloomStepPhoto")
+  audioSteps  BloomStep[] @relation("BloomStepAudio")
+
+  @@index([parentId])
+}
+
+model BloomAuditLog {
+  id        String   @id @default(cuid())
+  parentId  String
+  action    String // e.g. "routine.create", "routine.delete", "media.delete", "bloom.delete_all"
+  targetId  String?
+  createdAt DateTime @default(now())
+
+  parent User @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@index([parentId])
 }

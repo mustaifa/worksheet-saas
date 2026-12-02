@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/parents`, priority: 0.8 },
     { url: `${base}/students`, priority: 0.8 },
     { url: `${base}/chess`, priority: 0.6 },
+    { url: `${base}/bloom`, priority: 0.7 },
     { url: `${base}/about`, priority: 0.6 },
     { url: `${base}/safety`, priority: 0.6 },
     { url: `${base}/ai`, priority: 0.6 },

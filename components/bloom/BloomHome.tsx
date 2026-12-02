@@ -1,0 +1,206 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { useCallback, useEffect, useState } from "react";
+import { dirOf, t } from "@/lib/bloom/i18n";
+import { BLOOM_TEMPLATES } from "@/lib/bloom/templates";
+import LangToggle from "./LangToggle";
+import { api, mediaUrl, titleIn, useBloomLang, type BloomRoutine } from "./client";
+
+export default function BloomHome() {
+  const { status } = useSession();
+  const router = useRouter();
+  const [lang, setLang] = useBloomLang();
+  const L = t(lang);
+  const [routines, setRoutines] = useState<BloomRoutine[] | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  const load = useCallback(async () => {
+    try {
+      const data = await api<{ routines: BloomRoutine[] }>("/api/bloom/routines");
+      setRoutines(data.routines);
+    } catch (e) {
+      setError((e as Error).message);
+      setRoutines([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (status === "authenticated") load();
+  }, [status, load]);
+
+  async function create(body: Record<string, string>, key: string) {
+    setBusy(key);
+    setError("");
+    try {
+      const data = await api<{ routine: BloomRoutine }>("/api/bloom/routines", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      router.push(`/bloom/r/${data.routine.id}`);
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(null);
+    }
+  }
+
+  async function remove(r: BloomRoutine) {
+    if (!window.confirm(L.confirmDelete)) return;
+    setBusy(r.id);
+    try {
+      await api(`/api/bloom/routines/${r.id}`, { method: "DELETE" });
+      setRoutines((list) => (list || []).filter((x) => x.id !== r.id));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function deleteAll() {
+    if (!window.confirm(L.confirmDeleteAll)) return;
+    setBusy("all");
+    try {
+      await api("/api/bloom/delete-all", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ confirm: "DELETE" }),
+      });
+      setRoutines([]);
+      setNotice(L.deletedAll);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const card = "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900";
+  const smallBtn =
+    "px-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800";
+
+  return (
+    <main dir={dirOf(lang)} lang={lang} className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{L.brand}</h1>
+          <p className="mt-1 text-lg text-emerald-700 dark:text-emerald-400">{L.tagline}</p>
+        </div>
+        <LangToggle lang={lang} onChange={setLang} />
+      </div>
+      <p className="mt-4 max-w-2xl text-slate-700 dark:text-slate-300">{L.intro}</p>
+      <p className="mt-2 max-w-2xl text-sm text-slate-500 dark:text-slate-400">{L.notTherapy}</p>
+
+      {status === "unauthenticated" && (
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/login?callbackUrl=/bloom" className="px-5 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold">
+            {L.signInCta}
+          </Link>
+          <Link href="/signup" className="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold">
+            {L.signUpCta}
+          </Link>
+        </div>
+      )}
+
+      {status === "loading" && <p className="mt-8 text-slate-500">{L.loading}</p>}
+
+      {status === "authenticated" && (
+        <>
+          {error && <p role="alert" className="mt-6 rounded-lg bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 px-4 py-3">{error}</p>}
+          {notice && <p role="status" className="mt-6 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-4 py-3">{notice}</p>}
+
+          <section className="mt-10">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">{L.myRoutines}</h2>
+            {routines === null ? (
+              <p className="mt-3 text-slate-500">{L.loading}</p>
+            ) : routines.length === 0 ? (
+              <p className="mt-3 text-slate-600 dark:text-slate-400">{L.noRoutines}</p>
+            ) : (
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                {routines.map((r) => {
+                  const cover = r.steps.find((s) => s.photoId)?.photoId;
+                  const active = r.steps.filter((s) => !s.skipped).length;
+                  return (
+                    <li key={r.id} className={`${card} p-4 flex gap-4`}>
+                      <div className="w-20 h-20 shrink-0 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden flex items-center justify-center text-3xl">
+                        {cover ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={mediaUrl(cover)} alt="" className="w-full h-full object-cover" />
+                        ) : (
+                          <span aria-hidden>{BLOOM_TEMPLATES.find((x) => x.key === r.templateKey)?.icon || "🌱"}</span>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-semibold text-slate-900 dark:text-white truncate">{titleIn(r, lang)}</h3>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                          {active} {L.steps}
+                          {r.child ? ` · ${L.forChild} ${r.child.name}` : ""}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <Link href={`/bloom/r/${r.id}/practice`} className="px-3 py-1.5 text-sm rounded-lg bg-emerald-600 text-white font-semibold">
+                            {L.practice}
+                          </Link>
+                          <Link href={`/bloom/r/${r.id}`} className={smallBtn}>{L.edit}</Link>
+                          <Link href={`/bloom/r/${r.id}/print`} className={smallBtn}>{L.print}</Link>
+                          <button type="button" disabled={!!busy} onClick={() => create({ duplicateOf: r.id }, `dup-${r.id}`)} className={smallBtn}>
+                            {L.duplicate}
+                          </button>
+                          <button type="button" disabled={!!busy} onClick={() => remove(r)} className={`${smallBtn} text-red-700 dark:text-red-400`}>
+                            {L.delete}
+                          </button>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
+          <section className="mt-12">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">{L.startFrom}</h2>
+            <ul className="mt-4 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+              {BLOOM_TEMPLATES.map((tpl) => (
+                <li key={tpl.key}>
+                  <button
+                    type="button"
+                    disabled={!!busy}
+                    onClick={() => create({ templateKey: tpl.key }, tpl.key)}
+                    className={`${card} w-full h-full p-4 text-start hover:border-emerald-400 disabled:opacity-60`}
+                  >
+                    <span className="text-3xl" aria-hidden>{tpl.icon}</span>
+                    <span className="mt-2 block font-semibold text-slate-900 dark:text-white">{tpl.title[lang]}</span>
+                    <span className="block text-sm text-slate-500 dark:text-slate-400">{tpl.steps.length} {L.steps}</span>
+                  </button>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  disabled={!!busy}
+                  onClick={() => create({}, "blank")}
+                  className={`${card} w-full h-full p-4 text-start border-dashed hover:border-emerald-400 disabled:opacity-60`}
+                >
+                  <span className="text-3xl" aria-hidden>➕</span>
+                  <span className="mt-2 block font-semibold text-slate-900 dark:text-white">{L.blankRoutine}</span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <section className={`${card} mt-12 p-5`}>
+            <h2 className="font-semibold text-slate-900 dark:text-white">{L.privacyTitle}</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{L.privacyBody}</p>
+            <button type="button" disabled={!!busy} onClick={deleteAll} className="mt-3 text-sm text-red-700 dark:text-red-400 underline">
+              {L.deleteAll}
+            </button>
+          </section>
+        </>
+      )}
+    </main>
+  );
+}
