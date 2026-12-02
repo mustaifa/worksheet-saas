@@ -8,10 +8,13 @@ import { isFreeMode } from "@/lib/access";
 // so the daily Vercel cron never actually ran.
 export const dynamic = "force-dynamic";
 
-// Vercel Cron automatically sends this header when CRON_SECRET is set in project env vars.
+// Accepts the secret either as "Authorization: Bearer <secret>" (sent automatically by
+// Vercel Cron) or as ?key=<secret> (handy for a Hostinger hPanel cron job using wget/curl).
 function isAuthorized(req: Request) {
-  if (!process.env.CRON_SECRET) return true; // no secret configured yet — allow (dev/local convenience)
-  return req.headers.get("authorization") === `Bearer ${process.env.CRON_SECRET}`;
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return true; // no secret configured yet — allow (dev/local convenience)
+  if (req.headers.get("authorization") === `Bearer ${secret}`) return true;
+  return new URL(req.url).searchParams.get("key") === secret;
 }
 
 export async function GET(req: Request) {

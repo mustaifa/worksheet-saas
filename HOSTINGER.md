@@ -1,0 +1,65 @@
+# Deploying aethelsystems.com on Hostinger
+
+The app runs unchanged on Hostinger's Node.js web app hosting (Business or Cloud plans).
+The database stays on Neon; nothing about Prisma changes.
+
+## 1. Create the Node.js web app
+hPanel → Websites → Add website → **Node.js Apps** → **Import Git repository** → connect GitHub →
+pick `mustaifa/worksheet-saas`, branch `main`.
+
+Framework: **Next.js** (auto-detected). Settings:
+
+| Setting | Value |
+|---|---|
+| Node version | 20.x |
+| Install command | `npm install` |
+| Build command | `npm run build` |
+| Start command | `npm start` |
+
+## 2. Environment variables (add BEFORE the first build)
+Copy every value from Vercel → Project → Settings → Environment Variables.
+`NEXT_PUBLIC_*` values are baked in at build time, so redeploy after changing them.
+
+```
+DATABASE_URL
+NEXTAUTH_SECRET
+NEXTAUTH_URL=https://aethelsystems.com
+NEXT_PUBLIC_APP_URL=https://aethelsystems.com
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+NEXT_PUBLIC_GOOGLE_LOGIN_ENABLED
+STRIPE_SECRET_KEY
+STRIPE_WEBHOOK_SECRET
+STRIPE_PRICE_MONTHLY
+STRIPE_PRICE_YEARLY
+TRIAL_DAYS
+NEXT_PUBLIC_FREE_MODE
+RESEND_API_KEY
+EMAIL_FROM
+CRON_SECRET
+```
+(Anthropic variables are optional — the tutor is hidden.)
+
+## 3. Point the domain
+Attach `aethelsystems.com` (and `www`) to the new app in hPanel. If the domain's DNS is
+elsewhere, replace the Vercel records (A `76.76.21.21`, CNAME `cname.vercel-dns.com`) with
+the records hPanel shows. Remove the domain from the Vercel project afterwards.
+SSL is issued automatically.
+
+## 4. External services
+- **Stripe** → Developers → Webhooks: endpoint stays `https://aethelsystems.com/api/stripe/webhook`
+  (same domain, so usually nothing to change — just confirm recent deliveries succeed).
+- **Google OAuth**: redirect URI `https://aethelsystems.com/api/auth/callback/google` — unchanged.
+- **Neon**: make sure the project is active (free projects suspend when idle and wake on connect).
+
+## 5. Daily trial-email job (replaces Vercel Cron)
+hPanel → Advanced → **Cron Jobs** → custom command, once a day:
+```
+curl -fsS "https://aethelsystems.com/api/cron/trial-emails?key=YOUR_CRON_SECRET" > /dev/null
+```
+
+## 6. Check
+- Home page, a worksheet page, PDF export
+- Sign in (email + Google), sign up
+- Chess `/chess`
+- Stripe checkout in test mode if paid plans are on
