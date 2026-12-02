@@ -91,8 +91,11 @@ export default function PracticeMode({ id }: { id: string }) {
           <p className="px-4 text-center text-base text-slate-600 dark:text-slate-400" aria-live="polite">
             {L.stepOf(i + 1, steps.length)}
           </p>
-          <section className="flex-1 flex flex-col items-center justify-center gap-5 px-4 py-4">
-            <div className="w-full max-w-md aspect-square rounded-3xl bg-white dark:bg-slate-900 overflow-hidden flex items-center justify-center shadow-sm">
+          <section className="flex-1 flex flex-col items-center justify-center gap-4 px-4 py-2">
+            <div
+              className="w-full aspect-square rounded-3xl bg-white dark:bg-slate-900 overflow-hidden flex items-center justify-center shadow-sm"
+              style={{ maxWidth: "min(28rem, 42vh)" }}
+            >
               {step.photoId ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={mediaUrl(step.photoId)} alt={stepIn(step, activeLang)} className="w-full h-full object-cover" />
@@ -100,7 +103,7 @@ export default function PracticeMode({ id }: { id: string }) {
                 <span className="text-8xl font-bold text-slate-300 dark:text-slate-600" aria-hidden>{i + 1}</span>
               )}
             </div>
-            <p className="text-3xl sm:text-4xl font-bold text-center leading-snug max-w-xl">{stepIn(step, activeLang)}</p>
+            <p className="text-2xl sm:text-4xl font-bold text-center leading-snug max-w-xl">{stepIn(step, activeLang)}</p>
             {step.audioId && (
               <>
                 <audio ref={audioRef} src={mediaUrl(step.audioId)} preload="auto" />

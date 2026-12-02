@@ -15,7 +15,7 @@ export type RoutineTemplate = {
 
 export const BLOOM_TEMPLATES: RoutineTemplate[] = [
   {
-    key: "brush-teeth", icon: "🪥", group: "care",
+    key: "brush-teeth", icon: "😁", group: "care",
     title: { en: "Brushing teeth", ar: "تنظيف الأسنان" },
     steps: [
       { en: "Get your toothbrush", ar: "خذ فرشاة أسنانك" },
@@ -27,7 +27,7 @@ export const BLOOM_TEMPLATES: RoutineTemplate[] = [
     ],
   },
   {
-    key: "wash-hands", icon: "🧼", group: "care",
+    key: "wash-hands", icon: "👐", group: "care",
     title: { en: "Washing hands", ar: "غسل اليدين" },
     steps: [
       { en: "Turn on the tap", ar: "افتح الصنبور" },
@@ -86,7 +86,7 @@ export const BLOOM_TEMPLATES: RoutineTemplate[] = [
     ],
   },
   {
-    key: "tidy-toys", icon: "🧸", group: "home",
+    key: "tidy-toys", icon: "📦", group: "home",
     title: { en: "Putting toys away", ar: "ترتيب الألعاب" },
     steps: [
       { en: "Pick up a toy", ar: "التقط لعبة" },
@@ -121,7 +121,7 @@ export const BLOOM_TEMPLATES: RoutineTemplate[] = [
     ],
   },
   {
-    key: "meal", icon: "🍽️", group: "home",
+    key: "meal", icon: "🍴", group: "home",
     title: { en: "Eating a meal", ar: "تناول الطعام" },
     steps: [
       { en: "Wash your hands", ar: "اغسل يديك" },
