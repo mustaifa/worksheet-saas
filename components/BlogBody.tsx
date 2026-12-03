@@ -29,7 +29,7 @@ export default function BlogBody({ blocks }: { blocks: string[] }) {
   let list: string[] = [];
   const flush = (k: number) => {
     if (!list.length) return;
-    nodes.push(<ul key={`ul-${k}`} className="list-disc pl-6 space-y-1.5">{list.map((li, j) => <li key={j}>{inline(li, `li-${k}-${j}`)}</li>)}</ul>);
+    nodes.push(<ul key={`ul-${k}`} className="list-disc ps-6 space-y-1.5">{list.map((li, j) => <li key={j}>{inline(li, `li-${k}-${j}`)}</li>)}</ul>);
     list = [];
   };
   blocks.forEach((b, k) => {
@@ -37,7 +37,7 @@ export default function BlogBody({ blocks }: { blocks: string[] }) {
     flush(k);
     if (b.startsWith("### ")) nodes.push(<h3 key={k} className="text-lg font-semibold text-slate-900 dark:text-white pt-2">{inline(b.slice(4), `h3-${k}`)}</h3>);
     else if (b.startsWith("## ")) nodes.push(<h2 id={headingId(b.slice(3), k)} key={k} className="scroll-mt-24 text-2xl font-bold text-slate-900 dark:text-white pt-4">{inline(b.slice(3), `h2-${k}`)}</h2>);
-    else if (b.startsWith("> ")) nodes.push(<p key={k} className="border-l-4 border-amber-400 bg-amber-50 dark:bg-slate-900 px-4 py-3 rounded-r-lg">{inline(b.slice(2), `q-${k}`)}</p>);
+    else if (b.startsWith("> ")) nodes.push(<p key={k} className="border-s-4 border-amber-400 bg-amber-50 dark:bg-slate-900 px-4 py-3 rounded-e-lg">{inline(b.slice(2), `q-${k}`)}</p>);
     else nodes.push(<p key={k}>{inline(b, `p-${k}`)}</p>);
   });
   flush(blocks.length);

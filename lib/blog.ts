@@ -16,17 +16,25 @@ export type BlogPost = {
   audience?: Audience[];
   /** Blog section; if omitted it is inferred from the slug and title (see blogPresentation). */
   subject?: BlogSubject;
+  /** Language of the post (default "en"); "ar" renders right-to-left. */
+  lang?: "en" | "ar";
+  /** Slug of the same post in the other language. */
+  translationSlug?: string;
+  /** "bloom" swaps the worksheet sign-up box for an Aethel Bloom one. */
+  cta?: "bloom";
   /** Worksheet pages to link at the end of the post. */
   worksheets?: { label: string; href: string }[];
 };
 
 import { PRACTICAL_GUIDES } from "./blogPracticalGuides";
+import { BLOOM_GUIDES } from "./blogBloomGuides";
 
 import { POSTS_2026_10 } from "./blogPosts2026";
 import { POSTS_2026_10B } from "./blogPosts2026b";
 import { POSTS_2026_10C } from "./blogPosts2026c";
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...BLOOM_GUIDES,
   ...POSTS_2026_10C,
   ...PRACTICAL_GUIDES,
   ...POSTS_2026_10B,

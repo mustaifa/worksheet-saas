@@ -41,7 +41,8 @@ export function relatedPosts(post: BlogPost, n = 3): BlogPost[] {
     if (p.audience?.some((a) => post.audience?.includes(a))) s += 1;
     return s;
   };
-  return BLOG_POSTS.filter((p) => p.slug !== post.slug)
+  const lang = post.lang || "en";
+  return BLOG_POSTS.filter((p) => p.slug !== post.slug && (p.lang || "en") === lang)
     .map((p) => ({ p, s: score(p) }))
     .sort((a, b) => b.s - a.s || byNewest(a.p, b.p))
     .slice(0, n)
@@ -50,7 +51,7 @@ export function relatedPosts(post: BlogPost, n = 3): BlogPost[] {
 
 /** Previous (older) and next (newer) guide in the same subject. */
 export function neighbours(post: BlogPost): { newer?: BlogPost; older?: BlogPost } {
-  const list = postsInHub(hubFor(post));
+  const list = postsInHub(hubFor(post)).filter((p) => (p.lang || "en") === (post.lang || "en"));
   const i = list.findIndex((p) => p.slug === post.slug);
   return { newer: i > 0 ? list[i - 1] : undefined, older: i >= 0 && i < list.length - 1 ? list[i + 1] : undefined };
 }

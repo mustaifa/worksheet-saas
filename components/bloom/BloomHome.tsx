@@ -268,6 +268,19 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
         </>
       )}
 
+      <section className="mt-12" aria-labelledby="bloom-guides">
+        <h2 id="bloom-guides" className="text-xl font-bold text-slate-900 dark:text-white">{L.guidesTitle}</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {L.guides.map(([href, title]) => (
+            <li key={href}>
+              <Link href={href} className={`${card} block h-full p-4 font-semibold text-slate-900 dark:text-white hover:border-emerald-400`}>
+                📖 {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="privacy" className={`${card} scroll-mt-20 mt-12 p-5`}>
         <h2 className="font-semibold text-slate-900 dark:text-white">{L.privacyTitle}</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{L.privacyBody}</p>
