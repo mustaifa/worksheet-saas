@@ -96,6 +96,50 @@ export default function BloomHome() {
       <p className="mt-4 max-w-2xl text-slate-700 dark:text-slate-300">{L.intro}</p>
       <p className="mt-2 max-w-2xl text-sm text-slate-500 dark:text-slate-400">{L.notTherapy}</p>
 
+      <section className="mt-8 rounded-3xl bg-amber-50 dark:bg-slate-900 border border-amber-100 dark:border-slate-800 p-5 sm:p-6" aria-labelledby="bloom-demo-title">
+        <h2 id="bloom-demo-title" className="text-xl font-bold text-slate-900 dark:text-white">{L.demoTitle}</h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{L.demoSub}</p>
+        <ol className="mt-5 grid gap-4 grid-cols-2 lg:grid-cols-4">
+          {L.demoSteps.map((label, i) => (
+            <li key={i} className="rounded-2xl bg-white dark:bg-slate-950 border-2 border-slate-800 dark:border-slate-600 p-2.5 shadow-sm">
+              <div className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/bloom/illustrations/brushing-${i + 1}.svg`}
+                  alt={label}
+                  width={400}
+                  height={400}
+                  loading={i < 2 ? "eager" : "lazy"}
+                  className="w-full h-auto rounded-xl"
+                />
+                <span
+                  aria-hidden
+                  className="absolute top-2 start-2 w-8 h-8 rounded-full bg-white border-2 border-slate-800 text-slate-900 text-sm font-bold flex items-center justify-center"
+                >
+                  {i + 1}
+                </span>
+              </div>
+              <p className="mt-2 px-1 pb-1 text-center font-semibold text-slate-900 dark:text-white">{label}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mt-8" aria-labelledby="bloom-how-title">
+        <h2 id="bloom-how-title" className="text-xl font-bold text-slate-900 dark:text-white">{L.howTitle}</h2>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {L.how.map(([title, body], i) => (
+            <li key={i} className={`${card} p-4`}>
+              <span className={`inline-flex w-8 h-8 rounded-full items-center justify-center text-white font-bold ${["bg-amber-500", "bg-sky-500", "bg-pink-500", "bg-emerald-500"][i]}`}>
+                {i + 1}
+              </span>
+              <h3 className="mt-2 font-semibold text-slate-900 dark:text-white">{title}</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400">{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       {status === "unauthenticated" && (
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/login?callbackUrl=/bloom" className="px-5 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold">

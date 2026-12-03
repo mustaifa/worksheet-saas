@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs><clipPath id="c"><rect x="6" y="6" width="388" height="388" rx="44"/></clipPath>
+<pattern id="t" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#8CE99A"/>
+<circle cx="25" cy="25" r="5" fill="#B2F2BB"/></pattern></defs>
+<g clip-path="url(#c)">
+<rect width="400" height="400" fill="url(#t)"/>
+
+
+<path d="M120 345 q0 -88 80 -96 q80 8 80 96 z" fill="#FF6B6B" stroke="#2B2B3C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M180 252 q20 18 40 0" fill="none" stroke="#2B2B3C" stroke-width="4" stroke-linecap="round"/>
+<circle cx="200" cy="168" r="80" fill="#F5C29A" stroke="#2B2B3C" stroke-width="5"/>
+<ellipse cx="122" cy="175" rx="12" ry="18" fill="#F5C29A" stroke="#2B2B3C" stroke-width="5"/>
+<ellipse cx="278" cy="175" rx="12" ry="18" fill="#F5C29A" stroke="#2B2B3C" stroke-width="5"/>
+<path d="M120 160 q0 -88 80 -90 q80 2 80 90 q-14 -30 -40 -40 q-14 22 -44 22 q-30 0 -38 -20 q-28 10 -38 38 z"
+      fill="#6B3E26" stroke="#2B2B3C" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="172" cy="176" rx="10" ry="12" fill="#2B2B3C"/><circle cx="175" cy="172" r="3.5" fill="#FFF"/>
+<ellipse cx="228" cy="176" rx="10" ry="12" fill="#2B2B3C"/><circle cx="231" cy="172" r="3.5" fill="#FFF"/>
+<ellipse cx="150" cy="202" rx="13" ry="9" fill="#FF8FA3" opacity="0.75"/>
+<ellipse cx="250" cy="202" rx="13" ry="9" fill="#FF8FA3" opacity="0.75"/>
+<path d="M176 214 q24 26 48 0" fill="none" stroke="#2B2B3C" stroke-width="5" stroke-linecap="round"/>
+<rect x="20" y="338" width="360" height="80" rx="18" fill="#FFFFFF" stroke="#2B2B3C" stroke-width="5"/><ellipse cx="300" cy="354" rx="66" ry="14" fill="#CDEBFA" stroke="#2B2B3C" stroke-width="4"/>
+<g><rect x="330" y="150" width="70" height="30" rx="12" fill="#CED4DA" stroke="#2B2B3C" stroke-width="5"/>
+<rect x="306" y="150" width="40" height="76" rx="14" fill="#CED4DA" stroke="#2B2B3C" stroke-width="5"/>
+<rect x="352" y="128" width="28" height="26" rx="6" fill="#4DABF7" stroke="#2B2B3C" stroke-width="4"/></g>
+<rect x="314" y="226" width="22" height="118" rx="11" fill="#74C0FC" stroke="#2B2B3C" stroke-width="3.5" opacity="0.95"/>
+<path d="M142 288 L118 330" fill="none" stroke="#2B2B3C" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 288 L118 330" fill="none" stroke="#FF6B6B" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="330" r="19" fill="#F5C29A" stroke="#2B2B3C" stroke-width="5"/>
+<g transform="translate(206 302) rotate(0)">
+  <rect x="-60" y="-10" width="170" height="20" rx="10" fill="#8B5CF6" stroke="#2B2B3C" stroke-width="5"/>
+  <rect x="-48" y="-5" width="50" height="5" rx="2.5" fill="#FFFFFF" opacity="0.55"/>
+  <g fill="#FFFFFF" stroke="#2B2B3C" stroke-width="3.5">
+    <rect x="112" y="-34" width="13" height="26" rx="4"/><rect x="127" y="-34" width="13" height="26" rx="4"/>
+    <rect x="142" y="-34" width="13" height="26" rx="4"/><rect x="157" y="-34" width="13" height="26" rx="4"/>
+  </g>
+  <rect x="104" y="-12" width="72" height="22" rx="9" fill="#8B5CF6" stroke="#2B2B3C" stroke-width="5"/>
+  
+</g>
+<path d="M258 290 L226 312 L206 302" fill="none" stroke="#2B2B3C" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="M258 290 L226 312 L206 302" fill="none" stroke="#FF6B6B" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="206" cy="302" r="19" fill="#F5C29A" stroke="#2B2B3C" stroke-width="5"/>
+<path transform="translate(300 338)" d="M0 -9 q8 10 0 16 q-8 -6 0 -16 z" fill="#4DABF7" stroke="#2B2B3C" stroke-width="2.5"/><path transform="translate(346 330)" d="M0 -9 q8 10 0 16 q-8 -6 0 -16 z" fill="#4DABF7" stroke="#2B2B3C" stroke-width="2.5"/><path transform="translate(318 360)" d="M0 -9 q8 10 0 16 q-8 -6 0 -16 z" fill="#4DABF7" stroke="#2B2B3C" stroke-width="2.5"/>
+<path transform="translate(60 80) scale(0.9)" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" fill="#FFD23F" stroke="#2B2B3C" stroke-width="3" stroke-linejoin="round"/>
+
+</g>
+<rect x="6" y="6" width="388" height="388" rx="44" fill="none" stroke="#2B2B3C" stroke-width="6"/>
+</svg>

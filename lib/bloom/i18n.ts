@@ -4,6 +4,16 @@ export type BloomLang = "en" | "ar";
 const en = {
   brand: "Aethel Bloom",
   tagline: "Every small step is progress.",
+  demoTitle: "A morning routine with Bloom",
+  demoSub: "Each step gets one clear picture. Swap in your own photos and record your voice.",
+  demoSteps: ["Pick up your toothbrush", "Put on toothpaste", "Brush your teeth", "Rinse your toothbrush"],
+  howTitle: "How Bloom works",
+  how: [
+    ["Goal", "Choose a routine to practise."],
+    ["Steps", "Break it into small, clear steps."],
+    ["Practice", "Go step by step with pictures and your voice, or print it."],
+    ["Track", "Notice progress, one small step at a time."],
+  ],
   intro:
     "Turn everyday routines into calm, step-by-step picture guides, using your own photos and your own voice. Practise together at home, between therapy sessions.",
   notTherapy:
@@ -77,6 +87,16 @@ type Dict = typeof en;
 const ar: Dict = {
   brand: "إيثل بلوم",
   tagline: "كل خطوة صغيرة تقدّم.",
+  demoTitle: "روتين الصباح مع بلوم",
+  demoSub: "لكل خطوة صورة واضحة واحدة. استبدلها بصورك وسجّل صوتك.",
+  demoSteps: ["أمسك فرشاة أسنانك", "ضع معجون الأسنان", "نظّف أسنانك بالفرشاة", "اغسل فرشاتك بالماء"],
+  howTitle: "كيف يعمل بلوم",
+  how: [
+    ["الهدف", "اختر روتينًا للتدرّب عليه."],
+    ["الخطوات", "قسّمه إلى خطوات صغيرة وواضحة."],
+    ["التدرّب", "تابِع خطوة بخطوة بالصور وبصوتك، أو اطبعه."],
+    ["المتابعة", "لاحِظ التقدّم، خطوة صغيرة في كل مرة."],
+  ],
   intro:
     "حوّل الروتين اليومي إلى خطوات مصوّرة هادئة، بصورك أنت وبصوتك أنت. تدرّبوا معًا في البيت بين جلسات العلاج.",
   notTherapy:
