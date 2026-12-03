@@ -2,9 +2,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { dirOf, t, type BloomLang } from "@/lib/bloom/i18n";
+import { dirOf, errorIn, t, type BloomLang } from "@/lib/bloom/i18n";
 import LangToggle from "./LangToggle";
 import BloomError from "./BloomError";
+import type { PracticeLog, Support } from "@/lib/bloom/practice";
 import PicturePicker from "./PicturePicker";
 import StepVisual from "./StepVisual";
 import {
@@ -24,6 +25,7 @@ export default function RoutineEditor({ id }: { id: string }) {
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [error, setError] = useState("");
+  const [logs, setLogs] = useState<PracticeLog[]>([]);
 
   useEffect(() => {
     api<{ routine: BloomRoutine }>(`/api/bloom/routines/${id}`)
@@ -37,7 +39,20 @@ export default function RoutineEditor({ id }: { id: string }) {
     api<{ children: BloomChild[] }>("/api/bloom/children")
       .then((d) => setChildren(d.children))
       .catch(() => setChildren([]));
+    // Practice notes are optional; if they can't load, the editor still works.
+    api<{ logs: PracticeLog[] }>(`/api/bloom/routines/${id}/practice`)
+      .then((d) => setLogs(d.logs))
+      .catch(() => setLogs([]));
   }, [id]);
+
+  /** The latest note for a step, matched by its wording (steps are re-created on save). */
+  function lastNoteFor(step: BloomStep): { support: Support; date: string } | null {
+    for (const log of logs) {
+      const hit = log.entries.find((e) => e.text && (e.text === step.text || e.text === step.textAr));
+      if (hit) return { support: hit.support, date: log.createdAt };
+    }
+    return null;
+  }
 
   // Warn before leaving with unsaved changes.
   useEffect(() => {
@@ -154,11 +169,13 @@ export default function RoutineEditor({ id }: { id: string }) {
         )}
       </div>
 
-      {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 px-4 py-3">{error}</p>}
+      {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 px-4 py-3">{errorIn(error, lang)}</p>}
       <p className="mt-4 rounded-lg bg-emerald-50 dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
         📷 🎙️ {L.uploadNote}{" "}
         <Link href="/bloom/safety" className="underline font-medium">{L.safetyLink}</Link>
       </p>
+
+      <RecentPractice logs={logs} L={L} lang={lang} />
 
       <ol className="mt-8 space-y-4">
         {routine.steps.map((s, i) => (
@@ -170,6 +187,7 @@ export default function RoutineEditor({ id }: { id: string }) {
             L={L}
             lang={lang}
             templateKey={routine.templateKey}
+            last={lastNoteFor(s)}
             onChange={(c) => patchStep(i, c)}
             onMove={(d) => move(i, d)}
             onRemove={() => removeStep(i)}
@@ -203,8 +221,9 @@ export default function RoutineEditor({ id }: { id: string }) {
 }
 
 function StepCard({
-  index, total, step, L, lang, templateKey, onChange, onMove, onRemove, onError,
+  index, total, step, L, lang, templateKey, last, onChange, onMove, onRemove, onError,
 }: {
+  last: { support: Support; date: string } | null;
   index: number;
   total: number;
   step: BloomStep;
@@ -280,13 +299,18 @@ function StepCard({
   }
 
   const small =
-    "px-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40";
+    "min-h-[44px] md:min-h-[36px] px-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40";
 
   return (
     <li className={`rounded-2xl border p-4 bg-white dark:bg-slate-900 ${step.skipped ? "border-dashed border-slate-300 dark:border-slate-700 opacity-60" : "border-slate-200 dark:border-slate-800"}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="font-semibold text-slate-900 dark:text-white">
           {index + 1}. {step.skipped ? <span className="text-sm font-normal text-slate-500">({L.skipped})</span> : null}
+          {last && (
+            <span className="ms-2 inline-block rounded-full bg-sky-50 dark:bg-sky-950 px-2 py-0.5 text-xs font-normal text-sky-800 dark:text-sky-200">
+              {L.lastTime}: {L.support[last.support]} · {shortDate(last.date, lang)}
+            </span>
+          )}
         </span>
         <div className="flex gap-1">
           <button type="button" className={small} onClick={() => onMove(-1)} disabled={index === 0} aria-label={L.moveUp}>↑</button>
@@ -378,5 +402,42 @@ function StepCard({
         </div>
       </div>
     </li>
+  );
+}
+
+function shortDate(iso: string, lang: BloomLang) {
+  try {
+    return new Date(iso).toLocaleDateString(lang === "ar" ? "ar-SA" : "en-GB", { day: "numeric", month: "short" });
+  } catch {
+    return "";
+  }
+}
+
+/** The last few practice sessions: what helped, so the parent can adapt the routine. */
+function RecentPractice({ logs, L, lang }: { logs: PracticeLog[]; L: Dict; lang: BloomLang }) {
+  if (!logs.length) {
+    return <p className="mt-6 text-sm text-slate-500 dark:text-slate-400">{L.noPractice}</p>;
+  }
+  return (
+    <section className="mt-6 rounded-2xl border border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-slate-900 p-4" aria-labelledby="bloom-recent">
+      <h2 id="bloom-recent" className="font-semibold text-slate-900 dark:text-white">{L.recentPractice}</h2>
+      <ul className="mt-3 space-y-3">
+        {logs.slice(0, 5).map((log) => {
+          const counts = new Map<Support, number>();
+          log.entries.forEach((e) => counts.set(e.support, (counts.get(e.support) || 0) + 1));
+          return (
+            <li key={log.id} className="text-sm text-slate-700 dark:text-slate-300">
+              <span className="font-medium">{shortDate(log.createdAt, lang)}</span>
+              {Array.from(counts.entries()).map(([sup, n]) => (
+                <span key={sup} className="ms-2 inline-block rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-xs">
+                  {L.support[sup]} × {n}
+                </span>
+              ))}
+              {log.note && <p className="mt-1 text-slate-600 dark:text-slate-400">“{log.note}”</p>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

@@ -45,6 +45,7 @@ model User {
   bloomRoutines          BloomRoutine[]
   bloomMedia             BloomMedia[]
   bloomAudit             BloomAuditLog[]
+  bloomPracticeLogs      BloomPracticeLog[]
 }
 
 model ChildProfile {
@@ -257,6 +258,7 @@ model BloomRoutine {
   parent User          @relation(fields: [parentId], references: [id], onDelete: Cascade)
   child  ChildProfile? @relation(fields: [childId], references: [id], onDelete: SetNull)
   steps  BloomStep[]
+  practiceLogs BloomPracticeLog[]
 
   @@index([parentId])
 }
@@ -305,4 +307,22 @@ model BloomAuditLog {
   parent User @relation(fields: [parentId], references: [id], onDelete: Cascade)
 
   @@index([parentId])
+}
+
+/// One practice session's optional notes: how much support each step needed.
+/// Descriptive only: no scores. Steps are stored as a snapshot because a
+/// routine's steps are recreated on every save.
+model BloomPracticeLog {
+  id        String   @id @default(cuid())
+  parentId  String
+  routineId String
+  entries   Json     // [{ position, text, support }] support: independent|visual|verbal|other|paused|not_practised
+  note      String   @default("")
+  createdAt DateTime @default(now())
+
+  parent  User         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  routine BloomRoutine @relation(fields: [routineId], references: [id], onDelete: Cascade)
+
+  @@index([parentId])
+  @@index([routineId])
 }

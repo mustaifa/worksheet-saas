@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useCallback, useEffect, useState } from "react";
-import { dirOf, t } from "@/lib/bloom/i18n";
+import { dirOf, errorIn, t } from "@/lib/bloom/i18n";
 import { BLOOM_TEMPLATES } from "@/lib/bloom/templates";
 import { PICTURE_CREDIT, pictureUrl } from "@/lib/bloom/pictures";
 import { api, mediaUrl, pictureOf, titleIn, useBloomLang, type BloomRoutine } from "./client";
@@ -96,9 +96,9 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
             <Link href="/signup?callbackUrl=/bloom" className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
               {L.ctaCreate}
             </Link>
-            <a href="#demo" className="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold">
+            <Link href="/bloom/try/brush-teeth" className="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold">
               {L.ctaSample}
-            </a>
+            </Link>
           </div>
         )}
         {!signedIn && (
@@ -161,7 +161,7 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
           <ul className="mt-4 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
             {BLOOM_TEMPLATES.map((tpl) => (
               <li key={tpl.key}>
-                <Link href="/signup?callbackUrl=/bloom" className={`${card} block w-full h-full p-4 hover:border-emerald-400`}>
+                <Link href={`/bloom/try/${tpl.key}`} className={`${card} block w-full h-full p-4 hover:border-emerald-400`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={pictureUrl(tpl.cover)} alt="" className="w-14 h-14 rounded-lg bg-white p-1" />
                   <span className="mt-2 block font-semibold text-slate-900 dark:text-white">{tpl.title[lang]}</span>
@@ -175,7 +175,7 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
 
       {signedIn && (
         <>
-          {error && <p role="alert" className="mt-6 rounded-lg bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 px-4 py-3">{error}</p>}
+          {error && <p role="alert" className="mt-6 rounded-lg bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 px-4 py-3">{errorIn(error, lang)}</p>}
           {notice && <p role="status" className="mt-6 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-4 py-3">{notice}</p>}
 
           <section id="my-routines" className="scroll-mt-20 mt-10">

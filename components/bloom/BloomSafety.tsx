@@ -18,6 +18,7 @@ const COPY: Record<BloomLang, Copy> = {
           "The routines you build: titles, step instructions in English and Arabic, the pictures you choose, and the order of steps.",
           "Which child a routine is for, if you pick one (first name or nickname and an avatar).",
           "Only if you add them: a photo and a voice recording (up to 15 seconds) for a step.",
+          "Only if you save them: practice notes, meaning which kind of help each step needed and a short note. The latest 50 per routine are kept.",
         ],
       },
       {
@@ -46,7 +47,7 @@ const COPY: Record<BloomLang, Copy> = {
       {
         h: "Deleting your data",
         items: [
-          "Remove a photo or recording from a step, delete a routine, or use \"Delete all my Bloom data\" on the Bloom page.",
+          "Remove a photo or recording from a step, delete a routine (its practice notes go with it), or use \"Delete all my Bloom data\" on the Bloom page.",
           "Deleting a child's profile also deletes the Bloom routines made for that child and any photos or recordings used only in them.",
           "Deleted data leaves our live database at once. It can stay in our database provider's short-term restore history until that expires, and is only restored from there to recover from a technical failure.",
           "To delete your whole account, email us and we will do it.",
@@ -72,6 +73,7 @@ const COPY: Record<BloomLang, Copy> = {
           "الروتينات التي تنشئها: العناوين، وتعليمات الخطوات بالعربية والإنجليزية، والصور التي تختارها، وترتيب الخطوات.",
           "الطفل الذي خُصّص له الروتين إن اخترته (الاسم الأول أو اللقب ورمز الصورة).",
           "فقط إن أضفتها: صورة وتسجيل صوتي (حتى 15 ثانية) لكل خطوة.",
+          "فقط إن حفظتها: ملاحظات التدرّب، أي نوع المساعدة التي احتاجتها كل خطوة وملاحظة قصيرة. يُحتفظ بآخر 50 ملاحظة لكل روتين.",
         ],
       },
       {
@@ -100,7 +102,7 @@ const COPY: Record<BloomLang, Copy> = {
       {
         h: "حذف بياناتك",
         items: [
-          "احذف صورة أو تسجيلًا من خطوة، أو احذف روتينًا، أو استخدم «احذف كل بياناتي في بلوم» في صفحة بلوم.",
+          "احذف صورة أو تسجيلًا من خطوة، أو احذف روتينًا (تُحذف ملاحظات تدرّبه معه)، أو استخدم «احذف كل بياناتي في بلوم» في صفحة بلوم.",
           "حذف ملف الطفل يحذف أيضًا روتينات بلوم الخاصة به والصور والتسجيلات المستخدمة فيها وحدها.",
           "تُحذف البيانات من قاعدة البيانات فورًا، وقد تبقى في سجل الاستعادة قصير المدى لدى مزوّد قاعدة البيانات حتى انتهاء مدته، ولا تُستعاد منه إلا لإصلاح عطل تقني.",
           "لحذف حسابك بالكامل، راسلنا وسنقوم بذلك.",
