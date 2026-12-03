@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { dirOf, t } from "@/lib/bloom/i18n";
 import { api, titleIn, useBloomLang, type BloomRoutine } from "./client";
 import StepVisual from "./StepVisual";
+import BloomError from "./BloomError";
 import { PICTURE_CREDIT } from "@/lib/bloom/pictures";
 
 type Show = "en" | "ar" | "both";
@@ -26,7 +27,7 @@ export default function PrintView({ id }: { id: string }) {
       .catch((e) => setError((e as Error).message));
   }, [id]);
 
-  if (error) return <main className="p-8 text-center">{error}</main>;
+  if (error) return <BloomError message={error} lang={lang} />;
   if (!routine) return <main className="p-8 text-center text-slate-500">{L.loading}</main>;
 
   const steps = routine.steps.filter((s) => !s.skipped);

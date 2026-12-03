@@ -23,6 +23,7 @@ const DATA = [
   { what: "Teacher or parent account", detail: "Name, email address and a securely hashed password (or your Google sign-in). Used to run your account." },
   { what: "Family profiles", detail: "A child's first name or nickname, an avatar, a default grade, an optional PIN, and challenge scores and rewards — all inside the parent's account." },
   { what: "Live quizzes and whiteboards", detail: "The nickname a student types and their answers or drawings during the session." },
+  { what: "Aethel Bloom", detail: "Routines you build, and optional photos and short voice recordings for each step. Private to your account, never sent to AI or analytics, and deletable at any time. Full details: aethelsystems.com/bloom/safety" },
   { what: "Custom and scanned worksheets", detail: "The worksheets you create or the photos you upload to convert, saved to your account so you can reopen them." },
   { what: "Homework helper and scanner", detail: "The question or worksheet photo you submit is sent to our AI provider (Anthropic) to produce a response. Please don't include personal information." },
   { what: "Topic requests and contact messages", detail: "What you write, and an email address only if you choose to give one." },
@@ -70,7 +71,7 @@ export default function Safety() {
           </table>
         </div>
         <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
-          We count page visits with cookie-free analytics, and use Google Analytics only if you accept it on our cookie notice — never on children's quiz or challenge screens. Full details are in our <Link href="/privacy" className="underline underline-offset-2">Privacy Policy</Link>.
+          We use Google Analytics only if you accept it on our cookie notice — never on children's quiz, challenge or Bloom screens. Full details are in our <Link href="/privacy" className="underline underline-offset-2">Privacy Policy</Link>.
         </p>
       </section>
 
@@ -79,7 +80,7 @@ export default function Safety() {
         <ul className="mt-4 space-y-2 list-disc pl-5 text-slate-700 dark:text-slate-300">
           <li>Teachers can use every worksheet without asking students to create accounts.</li>
           <li>Live quizzes need only a join code and a first name or nickname — tell students not to use full names.</li>
-          <li>Accounts are intended for adults (teachers, tutors and parents). We don't knowingly collect personal information from children under 13.</li>
+          <li>Accounts are intended for adults (teachers, tutors and parents). We don't knowingly collect personal information directly from children under 13; parents stay in control of anything they add about their own children.</li>
           <li>You can ask us to export or delete your account data at any time.</li>
         </ul>
       </section>

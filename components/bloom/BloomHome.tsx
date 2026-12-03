@@ -271,6 +271,7 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
       <section id="privacy" className={`${card} scroll-mt-20 mt-12 p-5`}>
         <h2 className="font-semibold text-slate-900 dark:text-white">{L.privacyTitle}</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{L.privacyBody}</p>
+        <Link href="/bloom/safety" className="mt-2 inline-block text-sm font-medium text-emerald-700 dark:text-emerald-400 underline">{L.safetyLink}</Link>
         <p className="mt-2 text-xs text-slate-500">{PICTURE_CREDIT}</p>
         {status === "authenticated" && (
           <button type="button" disabled={!!busy} onClick={deleteAll} className="mt-3 text-sm text-red-700 dark:text-red-400 underline">

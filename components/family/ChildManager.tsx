@@ -69,7 +69,7 @@ export default function ChildManager({
   }
 
   async function deleteChild() {
-    if (!confirm(`Delete ${name}'s profile? This removes their reward history and challenge history too — this can't be undone.`)) return;
+    if (!confirm(`Delete ${name}'s profile? This also removes their reward and challenge history, and their Bloom routines with any photos and voice clips used only in them. This can't be undone.`)) return;
     await fetch(`/api/family/children/${childId}`, { method: "DELETE" });
     router.push("/dashboard/family");
   }

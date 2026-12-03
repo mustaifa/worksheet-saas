@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { dirOf, t, type BloomLang } from "@/lib/bloom/i18n";
 import { api, mediaUrl, stepIn, titleIn, useBloomLang, type BloomRoutine } from "./client";
 import StepVisual from "./StepVisual";
+import BloomError from "./BloomError";
 
 /**
  * Child practice mode: one large photo and one instruction per screen.
@@ -51,7 +52,7 @@ export default function PracticeMode({ id }: { id: string }) {
   const bigBtn = "flex-1 min-h-[64px] rounded-2xl text-xl font-bold";
 
   if (error) {
-    return <main className={`${shell} items-center justify-center p-6 text-center`}><p>{error}</p><Link href="/bloom" className="mt-4 underline">{L.exit}</Link></main>;
+    return <BloomError message={error} lang={activeLang} className={shell} />;
   }
   if (!routine) {
     return <main className={`${shell} items-center justify-center`}><p>{L.loading}</p></main>;

@@ -21,7 +21,8 @@ export async function GET(_req: Request, { params }: Params) {
     headers: {
       "Content-Type": media.mime,
       "Content-Length": String(media.sizeBytes),
-      "Cache-Control": "private, max-age=86400",
+      // no-store: a deleted photo or voice clip must not keep showing from the browser cache
+      "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff",
       "Content-Disposition": "inline",
       "Cross-Origin-Resource-Policy": "same-origin",

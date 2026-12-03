@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { dirOf, t, type BloomLang } from "@/lib/bloom/i18n";
 import LangToggle from "./LangToggle";
+import BloomError from "./BloomError";
 import PicturePicker from "./PicturePicker";
 import StepVisual from "./StepVisual";
 import {
@@ -111,7 +112,7 @@ export default function RoutineEditor({ id }: { id: string }) {
   }
 
   if (error && !routine) {
-    return <main className="max-w-3xl mx-auto px-4 py-16 text-center text-slate-600">{error}</main>;
+    return <BloomError message={error} lang={lang} />;
   }
   if (!routine) {
     return <main className="max-w-3xl mx-auto px-4 py-16 text-center text-slate-500">{L.loading}</main>;
@@ -154,6 +155,10 @@ export default function RoutineEditor({ id }: { id: string }) {
       </div>
 
       {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 px-4 py-3">{error}</p>}
+      <p className="mt-4 rounded-lg bg-emerald-50 dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
+        📷 🎙️ {L.uploadNote}{" "}
+        <Link href="/bloom/safety" className="underline font-medium">{L.safetyLink}</Link>
+      </p>
 
       <ol className="mt-8 space-y-4">
         {routine.steps.map((s, i) => (
