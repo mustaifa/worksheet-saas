@@ -115,7 +115,7 @@ export default function PracticeMode({ id, sample }: { id: string; sample?: Bloo
           <p className="text-6xl" aria-hidden>🌿</p>
           <p className="text-3xl font-bold">{L.paused}</p>
           <p className="max-w-md text-lg text-slate-600 dark:text-slate-400">{L.pausedSub}</p>
-          <button type="button" onClick={() => setPaused(false)} className={`${bigBtn} max-w-xs w-full bg-emerald-600 text-white`} autoFocus>
+          <button type="button" onClick={() => setPaused(false)} className="min-h-[64px] px-10 rounded-2xl text-xl font-bold bg-emerald-600 text-white" autoFocus>
             {L.resume}
           </button>
         </section>

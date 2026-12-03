@@ -25,7 +25,7 @@ export default function RoutineEditor({ id }: { id: string }) {
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [error, setError] = useState("");
-  const [logs, setLogs] = useState<PracticeLog[]>([]);
+  const [logs, setLogs] = useState<PracticeLog[] | null>(null);
 
   useEffect(() => {
     api<{ routine: BloomRoutine }>(`/api/bloom/routines/${id}`)
@@ -47,7 +47,7 @@ export default function RoutineEditor({ id }: { id: string }) {
 
   /** The latest note for a step, matched by its wording (steps are re-created on save). */
   function lastNoteFor(step: BloomStep): { support: Support; date: string } | null {
-    for (const log of logs) {
+    for (const log of logs || []) {
       const hit = log.entries.find((e) => e.text && (e.text === step.text || e.text === step.textAr));
       if (hit) return { support: hit.support, date: log.createdAt };
     }
@@ -175,7 +175,7 @@ export default function RoutineEditor({ id }: { id: string }) {
         <Link href="/bloom/safety" className="underline font-medium">{L.safetyLink}</Link>
       </p>
 
-      <RecentPractice logs={logs} L={L} lang={lang} />
+      {logs !== null && <RecentPractice logs={logs} L={L} lang={lang} />}
 
       <ol className="mt-8 space-y-4">
         {routine.steps.map((s, i) => (
