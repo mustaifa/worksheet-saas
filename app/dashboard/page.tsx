@@ -54,6 +54,9 @@ export default async function Dashboard() {
             </div>
           </div>
         )}
+        <p className="mt-16 text-center text-sm text-slate-500 dark:text-slate-400">
+          <a href="/dashboard/delete-account" className="underline">Delete my account</a>
+        </p>
       </section>
     </main>
   );

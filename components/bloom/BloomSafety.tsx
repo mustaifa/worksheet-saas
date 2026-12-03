@@ -50,7 +50,7 @@ const COPY: Record<BloomLang, Copy> = {
           "Remove a photo or recording from a step, delete a routine (its practice notes go with it), or use \"Delete all my Bloom data\" on the Bloom page.",
           "Deleting a child's profile also deletes the Bloom routines made for that child and any photos or recordings used only in them.",
           "Deleted data leaves our live database at once. It can stay in our database provider's short-term restore history until that expires, and is only restored from there to recover from a technical failure.",
-          "To delete your whole account, email us and we will do it.",
+          "To delete your whole account and everything in it, sign in and open Delete my account (aethelsystems.com/dashboard/delete-account), or email us.",
         ],
       },
       {
@@ -105,7 +105,7 @@ const COPY: Record<BloomLang, Copy> = {
           "احذف صورة أو تسجيلًا من خطوة، أو احذف روتينًا (تُحذف ملاحظات تدرّبه معه)، أو استخدم «احذف كل بياناتي في بلوم» في صفحة بلوم.",
           "حذف ملف الطفل يحذف أيضًا روتينات بلوم الخاصة به والصور والتسجيلات المستخدمة فيها وحدها.",
           "تُحذف البيانات من قاعدة البيانات فورًا، وقد تبقى في سجل الاستعادة قصير المدى لدى مزوّد قاعدة البيانات حتى انتهاء مدته، ولا تُستعاد منه إلا لإصلاح عطل تقني.",
-          "لحذف حسابك بالكامل، راسلنا وسنقوم بذلك.",
+          "لحذف حسابك بالكامل مع كل ما فيه، سجّل الدخول وافتح صفحة حذف الحساب (aethelsystems.com/dashboard/delete-account)، أو راسلنا.",
         ],
       },
       {
@@ -124,7 +124,7 @@ export default function BloomSafety() {
   const [lang] = useBloomLang();
   const c = COPY[lang] || COPY.en;
   return (
-    <main dir={dirOf(lang)} lang={lang} className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+    <main data-bloom dir={dirOf(lang)} lang={lang} className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{c.title}</h1>
       <p className="mt-3 text-lg text-slate-700 dark:text-slate-300">{c.lead}</p>
       {c.sections.map((s) => (

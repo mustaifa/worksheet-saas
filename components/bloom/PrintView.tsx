@@ -36,7 +36,7 @@ export default function PrintView({ id }: { id: string }) {
     `px-3 py-1.5 rounded-lg text-sm border ${active ? "bg-slate-900 text-white border-slate-900" : "border-slate-300"}`;
 
   return (
-    <main dir={dirOf(lang)} lang={lang} className="bloom-print max-w-4xl mx-auto px-4 py-6 bg-white text-slate-900">
+    <main data-bloom dir={dirOf(lang)} lang={lang} className="bloom-print max-w-4xl mx-auto px-4 py-6 bg-white text-slate-900">
       <style>{`
         @media print {
           @page { margin: 12mm; }

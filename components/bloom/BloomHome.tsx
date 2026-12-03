@@ -86,7 +86,7 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
     "px-3 py-1.5 text-sm rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800";
 
   return (
-    <main dir={dirOf(lang)} lang={lang} className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <main data-bloom dir={dirOf(lang)} lang={lang} className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
       <section className="pt-4 sm:pt-8" aria-labelledby="bloom-hero-title">
         <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">{L.brand} · {L.tagline}</p>
         <h1 id="bloom-hero-title" className="mt-2 max-w-3xl text-3xl sm:text-4xl font-bold leading-tight text-slate-900 dark:text-white">{L.heroTitle}</h1>
@@ -277,6 +277,9 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
           <button type="button" disabled={!!busy} onClick={deleteAll} className="mt-3 text-sm text-red-700 dark:text-red-400 underline">
             {L.deleteAll}
           </button>
+        )}
+        {status === "authenticated" && (
+          <Link href="/dashboard/delete-account" className="ms-4 text-sm text-slate-500 dark:text-slate-400 underline">{L.deleteAccount}</Link>
         )}
       </section>
     </main>

@@ -3,6 +3,8 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { BloomFooter, BloomHeader } from "@/components/bloom/BloomChrome";
 import BloomHome from "@/components/bloom/BloomHome";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Aethel Bloom — Picture Routines for Children with Special Needs (English & Arabic)";
 const SHARE_TITLE = "Aethel Bloom — everyday routines, one small step at a time";
@@ -33,6 +35,22 @@ export default async function BloomPage() {
   const signedIn = !!session?.user;
   return (
     <>
+      {/* Only facts that are true: free, web, English and Arabic. No ratings or reviews. */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "Aethel Bloom",
+          url: `${SITE_URL}/bloom`,
+          applicationCategory: "EducationalApplication",
+          operatingSystem: "Web",
+          inLanguage: ["en", "ar"],
+          isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          description: DESCRIPTION,
+          publisher: { "@type": "Organization", name: "Aethel Systems", url: SITE_URL },
+        }}
+      />
       <BloomHeader signedIn={signedIn} />
       <BloomHome signedIn={signedIn} />
       <BloomFooter />

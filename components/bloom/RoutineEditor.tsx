@@ -137,7 +137,7 @@ export default function RoutineEditor({ id }: { id: string }) {
     "mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-white";
 
   return (
-    <main dir={dirOf(lang)} lang={lang} className="max-w-3xl mx-auto px-4 sm:px-6 py-6 pb-28">
+    <main data-bloom dir={dirOf(lang)} lang={lang} className="max-w-3xl mx-auto px-4 sm:px-6 py-6 pb-28">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/bloom" className="text-sm text-slate-600 dark:text-slate-300 underline">← {L.myRoutines}</Link>
         <LangToggle lang={lang} onChange={setLang} />

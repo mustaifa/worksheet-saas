@@ -13,7 +13,7 @@ export function BloomHeader({ signedIn: initialSignedIn = false }: { signedIn?: 
   const signedIn = status === "loading" ? initialSignedIn : status === "authenticated";
 
   return (
-    <header dir={dirOf(lang)} lang={lang} className="print:hidden border-b border-emerald-100 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+    <header data-bloom dir={dirOf(lang)} lang={lang} className="print:hidden border-b border-emerald-100 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur sticky top-0 z-30">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <Link href="/bloom" className="flex items-center gap-2 min-w-0">
           <span aria-hidden className="w-9 h-9 shrink-0 rounded-xl bg-emerald-100 dark:bg-emerald-900 flex items-center justify-center text-xl">🌱</span>
@@ -43,7 +43,7 @@ export function BloomFooter() {
   const L = t(lang);
   const link = "hover:text-slate-900 dark:hover:text-white underline-offset-2 hover:underline";
   return (
-    <footer dir={dirOf(lang)} lang={lang} className="print:hidden mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <footer data-bloom dir={dirOf(lang)} lang={lang} className="print:hidden mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-sm text-slate-500 dark:text-slate-400">
         <p className="font-semibold text-slate-900 dark:text-white">{L.brand} <span className="font-normal text-slate-500 dark:text-slate-400">{L.bloomBy}</span></p>
         <p className="mt-1 max-w-xl">{L.footerAbout}</p>

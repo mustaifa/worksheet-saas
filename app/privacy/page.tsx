@@ -64,7 +64,7 @@ const SECTIONS: { h: string; p: (string | JSX.Element)[] }[] = [
   {
     h: "Keeping and deleting data",
     p: [
-      "We keep account data while your account is active. You can delete family profiles, custom worksheets and Bloom data yourself at any time, and you can ask us to export or delete any of your account data — including scanned worksheets — by emailing us. Live-quiz and whiteboard sessions exist only to run the activity.",
+      "We keep account data while your account is active. You can delete family profiles, custom worksheets and Bloom data yourself at any time, you can delete your whole account from Delete my account (in your dashboard), and you can ask us to export or delete any of your account data — including scanned worksheets — by emailing us. Live-quiz and whiteboard sessions exist only to run the activity.",
     ],
   },
   {

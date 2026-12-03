@@ -25,3 +25,10 @@
 }
 
 .font-hand { font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", "Segoe Print", cursive; }
+
+/* Aethel Bloom: always-visible keyboard focus and calm motion */
+[data-bloom] :focus-visible { outline: 3px solid #047857; outline-offset: 2px; border-radius: 6px; }
+html.dark [data-bloom] :focus-visible { outline-color: #34d399; }
+@media (prefers-reduced-motion: reduce) {
+  [data-bloom], [data-bloom] * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
