@@ -49,7 +49,7 @@ const COPY: Record<BloomLang, Copy> = {
         items: [
           "Remove a photo or recording from a step, delete a routine (its practice notes go with it), or use \"Delete all my Bloom data\" on the Bloom page.",
           "Deleting a child's profile also deletes the Bloom routines made for that child and any photos or recordings used only in them.",
-          "Deleted data leaves our live database at once. It can stay in our database provider's short-term restore history until that expires, and is only restored from there to recover from a technical failure.",
+          "Deleted data leaves our live database at once. It can stay in our database provider's restore history for up to 6 hours, and is only restored from there to recover from a technical failure. We keep no other backup copies.",
           "To delete your whole account and everything in it, sign in and open Delete my account (aethelsystems.com/dashboard/delete-account), or email us.",
         ],
       },
@@ -104,7 +104,7 @@ const COPY: Record<BloomLang, Copy> = {
         items: [
           "احذف صورة أو تسجيلًا من خطوة، أو احذف روتينًا (تُحذف ملاحظات تدرّبه معه)، أو استخدم «احذف كل بياناتي في بلوم» في صفحة بلوم.",
           "حذف ملف الطفل يحذف أيضًا روتينات بلوم الخاصة به والصور والتسجيلات المستخدمة فيها وحدها.",
-          "تُحذف البيانات من قاعدة البيانات فورًا، وقد تبقى في سجل الاستعادة قصير المدى لدى مزوّد قاعدة البيانات حتى انتهاء مدته، ولا تُستعاد منه إلا لإصلاح عطل تقني.",
+          "تُحذف البيانات من قاعدة البيانات فورًا، وقد تبقى في سجل الاستعادة لدى مزوّد قاعدة البيانات مدة أقصاها 6 ساعات، ولا تُستعاد منه إلا لإصلاح عطل تقني. لا نحتفظ بأي نسخ احتياطية أخرى.",
           "لحذف حسابك بالكامل مع كل ما فيه، سجّل الدخول وافتح صفحة حذف الحساب (aethelsystems.com/dashboard/delete-account)، أو راسلنا.",
         ],
       },

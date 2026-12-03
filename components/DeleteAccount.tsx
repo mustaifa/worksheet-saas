@@ -35,8 +35,8 @@ export default function DeleteAccount() {
         routines, photos, voice recordings and practice notes. It can't be undone.
       </p>
       <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        Deleted data leaves our live database at once and can remain in our database provider&apos;s short-term restore history
-        until it expires. <Link href="/privacy" className="underline">Privacy Policy</Link>
+        Deleted data leaves our live database at once and can remain in our database provider&apos;s restore history for up to 6
+        hours. <Link href="/privacy" className="underline">Privacy Policy</Link>
       </p>
       <label className="block mt-6">
         <span className="text-sm font-medium text-slate-700 dark:text-slate-300">Type DELETE to confirm</span>

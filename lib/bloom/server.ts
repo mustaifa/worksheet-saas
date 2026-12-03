@@ -17,7 +17,8 @@ export const MEDIA_LIMITS = {
 } as const;
 
 /** Total media a single family may store during the pilot. */
-export const FAMILY_MEDIA_QUOTA_BYTES = 60 * 1024 * 1024; // 60 MB
+// 25 MB keeps the shared free database (1 GB, also used by Practice Sheet) safe during the pilot.
+export const FAMILY_MEDIA_QUOTA_BYTES = 25 * 1024 * 1024; // 25 MB ≈ 60+ photos and 40+ voice clips
 export const MAX_ROUTINES = 60;
 export const MAX_STEPS = 20;
 
