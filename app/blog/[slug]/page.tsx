@@ -4,6 +4,7 @@ import { coverOf, headingId } from "@/lib/blogPresentation";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { BloomFooter, BloomHeader } from "@/components/bloom/BloomChrome";
 import BlogBody from "@/components/BlogBody";
 import SignupCta from "@/components/SignupCta";
 import JsonLd, { breadcrumbLd } from "@/components/seo/JsonLd";
@@ -47,7 +48,8 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
 
   return (
     <main>
-      <Navbar />
+      {/* Bloom guides use Bloom's own header and footer, without the grade selector */}
+      {post.cta === "bloom" ? <BloomHeader /> : <Navbar />}
       <JsonLd
         data={[
           {
@@ -158,7 +160,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
           </div>
         )}
       </article>
-      <Footer />
+      {post.cta === "bloom" ? <BloomFooter /> : <Footer />}
     </main>
   );
 }
