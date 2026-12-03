@@ -32,7 +32,11 @@ export default function Signup() {
         return;
       }
       const result = await signIn("credentials", { email: form.email.trim(), password: form.password, redirect: false });
-      if (result?.ok) router.push("/dashboard");
+      if (result?.ok) {
+        // Return to where the visitor came from (e.g. /bloom), local paths only.
+        const cb = new URLSearchParams(window.location.search).get("callbackUrl") || "";
+        router.push(cb.startsWith("/") && !cb.startsWith("//") ? cb : "/dashboard");
+      }
       else setError({ text: "Your account is ready, but we couldn't log you in automatically.", login: true });
     } catch {
       setError({ text: "We couldn't reach the server. Check your internet connection and try again." });

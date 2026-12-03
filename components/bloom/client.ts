@@ -44,6 +44,9 @@ export function stepIn(s: Pick<BloomStep, "text" | "textAr">, lang: BloomLang) {
 }
 
 /** Interface language: saved choice, else the browser's language. */
+const BLOOM_LANG_EVENT = "bloom-lang-change";
+
+/** Bloom's language choice, kept in sync between the header and the page. */
 export function useBloomLang(): [BloomLang, (l: BloomLang) => void] {
   const [lang, setLang] = useState<BloomLang>("en");
   useEffect(() => {
@@ -51,10 +54,17 @@ export function useBloomLang(): [BloomLang, (l: BloomLang) => void] {
     try { saved = localStorage.getItem(BLOOM_LANG_KEY); } catch { /* storage blocked */ }
     if (saved === "en" || saved === "ar") setLang(saved);
     else if (typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("ar")) setLang("ar");
+    const onChange = (e: Event) => {
+      const l = (e as CustomEvent<BloomLang>).detail;
+      if (l === "en" || l === "ar") setLang(l);
+    };
+    window.addEventListener(BLOOM_LANG_EVENT, onChange);
+    return () => window.removeEventListener(BLOOM_LANG_EVENT, onChange);
   }, []);
   const change = (l: BloomLang) => {
     setLang(l);
     try { localStorage.setItem(BLOOM_LANG_KEY, l); } catch { /* storage blocked: lasts this visit */ }
+    window.dispatchEvent(new CustomEvent(BLOOM_LANG_EVENT, { detail: l }));
   };
   return [lang, change];
 }

@@ -42,6 +42,7 @@ const themeInitScript = `
   try {
     var gradeMatch = window.location.pathname.match(/^\\/worksheets\\/(?:math|english|science)\\/(\\d+)(?:\\/|$)/);
     var savedGrade = gradeMatch ? gradeMatch[1] : localStorage.getItem('${GRADE_THEME_KEY}');
+    if (/^\\/bloom(?:\\/|$)/.test(window.location.pathname)) savedGrade = null;
     if (/^(?:[1-9]|1[0-2])$/.test(savedGrade || '')) document.documentElement.dataset.grade = savedGrade;
     var theme = localStorage.getItem('theme');
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;

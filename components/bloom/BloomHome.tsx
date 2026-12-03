@@ -5,14 +5,15 @@ import { useSession } from "next-auth/react";
 import { useCallback, useEffect, useState } from "react";
 import { dirOf, t } from "@/lib/bloom/i18n";
 import { BLOOM_TEMPLATES } from "@/lib/bloom/templates";
-import LangToggle from "./LangToggle";
 import { PICTURE_CREDIT, pictureUrl } from "@/lib/bloom/pictures";
 import { api, mediaUrl, pictureOf, titleIn, useBloomLang, type BloomRoutine } from "./client";
 
-export default function BloomHome() {
+export default function BloomHome({ signedIn: initialSignedIn = false }: { signedIn?: boolean }) {
   const { status } = useSession();
   const router = useRouter();
-  const [lang, setLang] = useBloomLang();
+  const [lang] = useBloomLang();
+  // While the session is still loading in the browser, trust what the server knew.
+  const signedIn = status === "loading" ? initialSignedIn : status === "authenticated";
   const L = t(lang);
   const [routines, setRoutines] = useState<BloomRoutine[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -86,17 +87,30 @@ export default function BloomHome() {
 
   return (
     <main dir={dirOf(lang)} lang={lang} className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{L.brand}</h1>
-          <p className="mt-1 text-lg text-emerald-700 dark:text-emerald-400">{L.tagline}</p>
-        </div>
-        <LangToggle lang={lang} onChange={setLang} />
-      </div>
-      <p className="mt-4 max-w-2xl text-slate-700 dark:text-slate-300">{L.intro}</p>
-      <p className="mt-2 max-w-2xl text-sm text-slate-500 dark:text-slate-400">{L.notTherapy}</p>
+      <section className="pt-4 sm:pt-8" aria-labelledby="bloom-hero-title">
+        <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">{L.brand} · {L.tagline}</p>
+        <h1 id="bloom-hero-title" className="mt-2 max-w-3xl text-3xl sm:text-4xl font-bold leading-tight text-slate-900 dark:text-white">{L.heroTitle}</h1>
+        <p className="mt-4 max-w-2xl text-lg text-slate-700 dark:text-slate-300">{L.heroSub}</p>
+        {!signedIn && (
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link href="/signup?callbackUrl=/bloom" className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
+              {L.ctaCreate}
+            </Link>
+            <a href="#demo" className="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold">
+              {L.ctaSample}
+            </a>
+          </div>
+        )}
+        {!signedIn && (
+          <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+            {L.haveAccount} <Link href="/login?callbackUrl=/bloom" className="underline font-medium">{L.signIn}</Link>
+          </p>
+        )}
+        <p className="mt-5 text-sm font-medium text-slate-700 dark:text-slate-300">{L.trustLine}</p>
+        <p className="mt-1 max-w-2xl text-sm text-slate-500 dark:text-slate-400">{L.notTherapy}</p>
+      </section>
 
-      <section className="mt-8 rounded-3xl bg-amber-50 dark:bg-slate-900 border border-amber-100 dark:border-slate-800 p-5 sm:p-6" aria-labelledby="bloom-demo-title">
+      <section id="demo" className="scroll-mt-20 mt-10 rounded-3xl bg-amber-50 dark:bg-slate-900 border border-amber-100 dark:border-slate-800 p-5 sm:p-6" aria-labelledby="bloom-demo-title">
         <h2 id="bloom-demo-title" className="text-xl font-bold text-slate-900 dark:text-white">{L.demoTitle}</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{L.demoSub}</p>
         <ol className="mt-5 grid gap-4 grid-cols-2 lg:grid-cols-4">
@@ -125,7 +139,7 @@ export default function BloomHome() {
         </ol>
       </section>
 
-      <section className="mt-8" aria-labelledby="bloom-how-title">
+      <section id="how" className="scroll-mt-20 mt-10" aria-labelledby="bloom-how-title">
         <h2 id="bloom-how-title" className="text-xl font-bold text-slate-900 dark:text-white">{L.howTitle}</h2>
         <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {L.how.map(([title, body], i) => (
@@ -140,25 +154,31 @@ export default function BloomHome() {
         </ol>
       </section>
 
-      {status === "unauthenticated" && (
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/login?callbackUrl=/bloom" className="px-5 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold">
-            {L.signInCta}
-          </Link>
-          <Link href="/signup" className="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold">
-            {L.signUpCta}
-          </Link>
-        </div>
+      {!signedIn && (
+        <section className="mt-12" aria-labelledby="bloom-preview-title">
+          <h2 id="bloom-preview-title" className="text-xl font-bold text-slate-900 dark:text-white">{L.startFrom}</h2>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{L.previewHint}</p>
+          <ul className="mt-4 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+            {BLOOM_TEMPLATES.map((tpl) => (
+              <li key={tpl.key}>
+                <Link href="/signup?callbackUrl=/bloom" className={`${card} block w-full h-full p-4 hover:border-emerald-400`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={pictureUrl(tpl.cover)} alt="" className="w-14 h-14 rounded-lg bg-white p-1" />
+                  <span className="mt-2 block font-semibold text-slate-900 dark:text-white">{tpl.title[lang]}</span>
+                  <span className="block text-sm text-slate-500 dark:text-slate-400">{tpl.steps.length} {L.steps}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
-      {status === "loading" && <p className="mt-8 text-slate-500">{L.loading}</p>}
-
-      {status === "authenticated" && (
+      {signedIn && (
         <>
           {error && <p role="alert" className="mt-6 rounded-lg bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 px-4 py-3">{error}</p>}
           {notice && <p role="status" className="mt-6 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-4 py-3">{notice}</p>}
 
-          <section className="mt-10">
+          <section id="my-routines" className="scroll-mt-20 mt-10">
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">{L.myRoutines}</h2>
             {routines === null ? (
               <p className="mt-3 text-slate-500">{L.loading}</p>
@@ -245,16 +265,19 @@ export default function BloomHome() {
             </ul>
           </section>
 
-          <section className={`${card} mt-12 p-5`}>
-            <h2 className="font-semibold text-slate-900 dark:text-white">{L.privacyTitle}</h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{L.privacyBody}</p>
-            <p className="mt-2 text-xs text-slate-500">{PICTURE_CREDIT}</p>
-            <button type="button" disabled={!!busy} onClick={deleteAll} className="mt-3 text-sm text-red-700 dark:text-red-400 underline">
-              {L.deleteAll}
-            </button>
-          </section>
         </>
       )}
+
+      <section id="privacy" className={`${card} scroll-mt-20 mt-12 p-5`}>
+        <h2 className="font-semibold text-slate-900 dark:text-white">{L.privacyTitle}</h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{L.privacyBody}</p>
+        <p className="mt-2 text-xs text-slate-500">{PICTURE_CREDIT}</p>
+        {status === "authenticated" && (
+          <button type="button" disabled={!!busy} onClick={deleteAll} className="mt-3 text-sm text-red-700 dark:text-red-400 underline">
+            {L.deleteAll}
+          </button>
+        )}
+      </section>
     </main>
   );
 }
