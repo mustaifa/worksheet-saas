@@ -9,6 +9,14 @@ export const metadata: Metadata = {
   description:
     "What Aethel Bloom stores, who can see it, where it is kept and how to delete it. Photos and voice are optional, private to your account and never sent to AI or analytics.",
   alternates: { canonical: "/bloom/safety" },
+  openGraph: {
+    type: "website",
+    url: "/bloom/safety",
+    siteName: "Aethel Bloom",
+    title: "Bloom safety and privacy — how families stay in control",
+    description: "What Aethel Bloom stores, who can see it, where it is kept and how to delete it.",
+  },
+  twitter: { card: "summary_large_image", title: "Bloom safety and privacy", description: "What Aethel Bloom stores, who can see it, and how to delete it." },
 };
 
 export default async function BloomSafetyPage() {

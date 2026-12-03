@@ -40,7 +40,7 @@ const COPY: Record<BloomLang, Copy> = {
       {
         h: "Where it is kept",
         items: [
-          "In our database (Neon), on servers run for us by our database provider, and served through our website host (Hostinger).",
+          "In our database (Neon), on servers in the United States run for us by our database provider, and served through our website host (Hostinger).",
           "We never sell Bloom data, share it, use it for advertising, or use it to train AI.",
         ],
       },
@@ -95,7 +95,7 @@ const COPY: Record<BloomLang, Copy> = {
       {
         h: "أين تُحفظ",
         items: [
-          "في قاعدة بياناتنا (Neon) على خوادم يديرها لنا مزوّد قاعدة البيانات، وتُعرض عبر مستضيف موقعنا (Hostinger).",
+          "في قاعدة بياناتنا (Neon) على خوادم في الولايات المتحدة يديرها لنا مزوّد قاعدة البيانات، وتُعرض عبر مستضيف موقعنا (Hostinger).",
           "لا نبيع بيانات بلوم ولا نشاركها ولا نستخدمها للإعلانات أو لتدريب الذكاء الاصطناعي.",
         ],
       },
