@@ -15,6 +15,8 @@ import { hubFor, relatedPosts, neighbours } from "@/lib/blogNav";
 
 export const dynamicParams = false;
 
+const BLOOM_OG_IMAGE = { url: "/bloom/opengraph-image", width: 1200, height: 630, alt: "Aethel Bloom — calm, step-by-step picture routines for home practice" };
+
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
 }
@@ -31,7 +33,13 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
         ? { languages: { [post.lang || "en"]: `/blog/${post.slug}`, [post.lang === "ar" ? "en" : "ar"]: `/blog/${post.translationSlug}` } }
         : {}),
     },
-    openGraph: { title: post.title, description: post.excerpt, type: "article", url: `/blog/${post.slug}`, publishedTime: post.date, images: [OG_IMAGE] },
+    openGraph: {
+      title: post.title, description: post.excerpt, type: "article", url: `/blog/${post.slug}`, publishedTime: post.date,
+      // Bloom guides share Bloom's own preview image
+      images: [post.cta === "bloom" ? BLOOM_OG_IMAGE : OG_IMAGE],
+      ...(post.cta === "bloom" ? { siteName: "Aethel Bloom", locale: post.lang === "ar" ? "ar_SA" : "en_US" } : {}),
+    },
+    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [post.cta === "bloom" ? BLOOM_OG_IMAGE.url : OG_IMAGE.url] },
   };
 }
 
