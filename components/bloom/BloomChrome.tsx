@@ -13,7 +13,7 @@ export function BloomHeader({ signedIn: initialSignedIn = false }: { signedIn?: 
   const signedIn = status === "loading" ? initialSignedIn : status === "authenticated";
 
   return (
-    <header data-bloom dir={dirOf(lang)} lang={lang} className="print:hidden border-b border-emerald-100 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+    <header data-bloom data-bloom-page dir={dirOf(lang)} lang={lang} className="print:hidden border-b border-emerald-100 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur sticky top-0 z-30">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <Link href="/bloom" className="flex items-center gap-2 min-w-0">
           <span aria-hidden className="w-9 h-9 shrink-0 rounded-xl bg-emerald-100 dark:bg-emerald-900 flex items-center justify-center text-xl">🌱</span>

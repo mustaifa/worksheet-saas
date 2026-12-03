@@ -15,8 +15,9 @@ export const metadata: Metadata = {
     siteName: "Aethel Bloom",
     title: "Bloom safety and privacy — how families stay in control",
     description: "What Aethel Bloom stores, who can see it, where it is kept and how to delete it.",
+    images: [{ url: "/bloom/opengraph-image", width: 1200, height: 630, alt: "Aethel Bloom — calm, step-by-step picture routines for home practice" }],
   },
-  twitter: { card: "summary_large_image", title: "Bloom safety and privacy", description: "What Aethel Bloom stores, who can see it, and how to delete it." },
+  twitter: { card: "summary_large_image", title: "Bloom safety and privacy", description: "What Aethel Bloom stores, who can see it, and how to delete it.", images: ["/bloom/opengraph-image"] },
 };
 
 export default async function BloomSafetyPage() {

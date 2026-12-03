@@ -76,12 +76,12 @@ export default function PracticeMode({ id, sample }: { id: string; sample?: Bloo
   }
 
   return (
-    <main data-bloom dir={dirOf(activeLang)} lang={activeLang} className={shell}>
+    <main data-bloom data-bloom-page dir={dirOf(activeLang)} lang={activeLang} className={shell}>
       <header className="flex items-center justify-between gap-3 px-4 py-3">
         <Link href={exitHref} className="min-h-[44px] px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-800 text-base font-semibold inline-flex items-center">
           ✕ {L.exit}
         </Link>
-        <p className="text-base font-semibold truncate">{titleIn(routine, activeLang)}</p>
+        <h1 className="text-base font-semibold truncate">{titleIn(routine, activeLang)}</h1>
         <button
           type="button"
           onClick={() => setLang(activeLang === "ar" ? "en" : "ar")}
