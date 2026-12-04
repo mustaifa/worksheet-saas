@@ -91,13 +91,14 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
         <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">{L.brand} · {L.tagline}</p>
         <h1 id="bloom-hero-title" className="mt-2 max-w-3xl text-3xl sm:text-4xl font-bold leading-tight text-slate-900 dark:text-white">{L.heroTitle}</h1>
         <p className="mt-4 max-w-2xl text-lg text-slate-700 dark:text-slate-300">{L.heroSub}</p>
+        <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">{L.audienceLine}</p>
         {!signedIn && (
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link href="/signup?callbackUrl=/bloom" className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
               {L.ctaCreate}
             </Link>
             <Link href="/bloom/try/brush-teeth" className="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold">
-              {L.ctaSample}
+              {L.ctaTryNoAccount}
             </Link>
           </div>
         )}
@@ -106,7 +107,16 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
             {L.haveAccount} <Link href="/login?callbackUrl=/bloom" className="underline font-medium">{L.signIn}</Link>
           </p>
         )}
-        <p className="mt-5 text-sm font-medium text-slate-700 dark:text-slate-300">{L.trustLine}</p>
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label={L.navPrivacy}>
+          {L.trustStrip.map((item) => (
+            <li key={item} className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-sm text-emerald-900 dark:text-emerald-200">
+              <span aria-hidden>✓</span> {item}
+            </li>
+          ))}
+          <li className="inline-flex items-center px-1 text-sm">
+            <Link href="/bloom/safety" className="underline font-medium text-emerald-800 dark:text-emerald-300">{L.safetyLink}</Link>
+          </li>
+        </ul>
         <p className="mt-1 max-w-2xl text-sm text-slate-500 dark:text-slate-400">{L.notTherapy}</p>
       </section>
 
@@ -139,18 +149,38 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
         </ol>
       </section>
 
+      <section className="mt-10" aria-labelledby="bloom-helps-title">
+        <h2 id="bloom-helps-title" className="text-xl font-bold text-slate-900 dark:text-white">{L.helpsTitle}</h2>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{L.helpsSub}</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {L.helps.map((h) => (
+            <li key={h} className={`${card} p-4 text-slate-800 dark:text-slate-200`}>
+              <span aria-hidden className="text-emerald-600 me-2">●</span>{h}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="how" className="scroll-mt-20 mt-10" aria-labelledby="bloom-how-title">
         <h2 id="bloom-how-title" className="text-xl font-bold text-slate-900 dark:text-white">{L.howTitle}</h2>
-        <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {L.how.map(([title, body], i) => (
             <li key={i} className={`${card} p-4`}>
-              <span className={`inline-flex w-8 h-8 rounded-full items-center justify-center text-white font-bold ${["bg-amber-500", "bg-sky-500", "bg-pink-500", "bg-emerald-500"][i]}`}>
+              <span className={`inline-flex w-8 h-8 rounded-full items-center justify-center text-white font-bold ${["bg-amber-500", "bg-sky-500", "bg-pink-500", "bg-emerald-500", "bg-violet-500"][i]}`}>
                 {i + 1}
               </span>
               <h3 className="mt-2 font-semibold text-slate-900 dark:text-white">{title}</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400">{body}</p>
             </li>
           ))}
+        </ol>
+      </section>
+
+      <section className="mt-10 rounded-3xl border border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-slate-900 p-5 sm:p-6" aria-labelledby="bloom-pro-title">
+        <h2 id="bloom-pro-title" className="text-xl font-bold text-slate-900 dark:text-white">{L.proTitle}</h2>
+        <p className="mt-1 text-slate-700 dark:text-slate-300">{L.proIntro}</p>
+        <ol className="mt-4 space-y-2 list-decimal ps-6 text-slate-700 dark:text-slate-300">
+          {L.proSteps.map((x) => <li key={x}>{x}</li>)}
         </ol>
       </section>
 
@@ -280,6 +310,31 @@ export default function BloomHome({ signedIn: initialSignedIn = false }: { signe
           ))}
         </ul>
       </section>
+
+      <section id="faq" className="scroll-mt-20 mt-12" aria-labelledby="bloom-faq-title">
+        <h2 id="bloom-faq-title" className="text-xl font-bold text-slate-900 dark:text-white">{L.faqTitle}</h2>
+        <div className="mt-4 space-y-2">
+          {L.faq.map(([q, a]) => (
+            <details key={q} className={`${card} group p-4`}>
+              <summary className="cursor-pointer font-semibold text-slate-900 dark:text-white list-none flex justify-between gap-3">
+                {q}<span aria-hidden className="text-slate-400 group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p className="mt-2 text-slate-700 dark:text-slate-300">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {!signedIn && (
+        <section className="mt-12 rounded-3xl bg-emerald-600 text-white p-6 sm:p-8 text-center" aria-labelledby="bloom-final-title">
+          <h2 id="bloom-final-title" className="text-2xl font-bold">{L.finalTitle}</h2>
+          <p className="mt-2 text-emerald-50">{L.finalSub}</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <Link href="/bloom/try/brush-teeth" className="px-5 py-3 rounded-xl bg-white text-emerald-800 font-semibold">{L.ctaTryNoAccount}</Link>
+            <Link href="/signup?callbackUrl=/bloom" className="px-5 py-3 rounded-xl border border-white/70 font-semibold">{L.ctaCreate}</Link>
+          </div>
+        </section>
+      )}
 
       <section id="privacy" className={`${card} scroll-mt-20 mt-12 p-5`}>
         <h2 className="font-semibold text-slate-900 dark:text-white">{L.privacyTitle}</h2>

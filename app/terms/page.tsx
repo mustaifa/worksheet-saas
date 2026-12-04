@@ -9,7 +9,7 @@ export default function Terms() {
       <Navbar />
       <section className="max-w-2xl mx-auto px-6 py-16">
         <h1 className="text-3xl font-bold">Terms of Service</h1>
-        <p className="text-sm text-slate-500 mt-2">Last updated: July 25, 2026</p>
+        <p className="text-sm text-slate-500 mt-2">Last updated: December 4, 2026</p>
 
         <div className="prose prose-slate mt-6 text-slate-700 space-y-5 leading-relaxed text-sm">
           <div>
@@ -27,6 +27,7 @@ export default function Terms() {
           <div>
             <h2 className="font-semibold text-slate-900 text-base">4. Free trial and subscriptions</h2>
             <p>New accounts receive a free trial period, after which continued access requires an active paid subscription (monthly or yearly, as selected). Subscriptions renew automatically until cancelled. You can cancel anytime from your account's billing portal; cancellation takes effect at the end of the current billing period.</p>
+            <p><strong>Aethel Bloom is free.</strong> Bloom (aethelsystems.com/bloom) is not part of the free trial or any paid subscription: you can use it with a free account, without a card. If that ever changes, we will tell you well in advance, and the routines you have made stay yours.</p>
           </div>
           <div>
             <h2 className="font-semibold text-slate-900 text-base">5. Refunds</h2>

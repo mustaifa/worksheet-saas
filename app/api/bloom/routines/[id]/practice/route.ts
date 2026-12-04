@@ -19,7 +19,7 @@ async function ownRoutine(id: string, parentId: string) {
 }
 
 /** The latest practice notes for one of the parent's routines (newest first). */
-export async function GET(_req: Request, { params }: Params) {
+export async function GET(req: Request, { params }: Params) {
   const parentId = await getParentId();
   if (!parentId) return unauthorized();
   if (!(await ownRoutine(params.id, parentId))) return notFound();
@@ -27,7 +27,7 @@ export async function GET(_req: Request, { params }: Params) {
     const logs = await prisma.bloomPracticeLog.findMany({
       where: { routineId: params.id, parentId },
       orderBy: { createdAt: "desc" },
-      take: 20,
+      take: Math.min(KEEP_LOGS, Math.max(1, Number(new URL(req.url).searchParams.get("limit")) || 20)),
       select: { id: true, entries: true, note: true, createdAt: true },
     });
     return NextResponse.json({ logs });

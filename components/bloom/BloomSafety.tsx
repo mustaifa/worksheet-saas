@@ -25,7 +25,8 @@ const COPY: Record<BloomLang, Copy> = {
         h: "Photos and voice are optional",
         items: [
           "Every routine works with Bloom's built-in pictures and text alone, and every routine can be printed.",
-          "Photos are made smaller on your phone before they are uploaded.",
+          "Photos are redrawn smaller on your phone before upload, which also removes hidden details such as location and camera information.",
+          "Before your first photo or recording, Bloom asks you to confirm you are the child's parent or guardian (or have their permission). We record only that you confirmed, and when.",
           "Try not to include faces or anything that shows where you live; a photo of the toothbrush works just as well.",
         ],
       },
@@ -80,7 +81,8 @@ const COPY: Record<BloomLang, Copy> = {
         h: "الصور والتسجيلات اختيارية",
         items: [
           "كل روتين يعمل بصور بلوم المدمجة والنص وحدهما، ويمكن طباعة أي روتين.",
-          "تُصغَّر الصور على هاتفك قبل رفعها.",
+          "يُعاد رسم الصور بحجم أصغر على هاتفك قبل رفعها، وهذا يزيل أيضًا التفاصيل المخفية مثل الموقع ومعلومات الكاميرا.",
+          "قبل أول صورة أو تسجيل، يطلب منك بلوم تأكيد أنك والد الطفل أو وليّ أمره (أو لديك إذنه). نحفظ فقط أنك أكّدت ووقت ذلك.",
           "حاول ألا تُظهر الوجوه أو ما يدل على مكان سكنك؛ صورة فرشاة الأسنان تكفي تمامًا.",
         ],
       },

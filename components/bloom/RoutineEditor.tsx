@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { dirOf, errorIn, t, type BloomLang } from "@/lib/bloom/i18n";
 import LangToggle from "./LangToggle";
 import BloomError from "./BloomError";
-import type { PracticeLog, Support } from "@/lib/bloom/practice";
+import { NEEDS_HELP, type PracticeLog, type Support } from "@/lib/bloom/practice";
 import PicturePicker from "./PicturePicker";
 import StepVisual from "./StepVisual";
 import {
@@ -26,6 +26,8 @@ export default function RoutineEditor({ id }: { id: string }) {
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [logs, setLogs] = useState<PracticeLog[] | null>(null);
+  const [mediaOk, setMediaOk] = useState(false);
+  const noteRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     api<{ routine: BloomRoutine }>(`/api/bloom/routines/${id}`)
@@ -39,11 +41,22 @@ export default function RoutineEditor({ id }: { id: string }) {
     api<{ children: BloomChild[] }>("/api/bloom/children")
       .then((d) => setChildren(d.children))
       .catch(() => setChildren([]));
+    api<{ given: boolean }>("/api/bloom/consent").then((d) => setMediaOk(d.given)).catch(() => setMediaOk(false));
     // Practice notes are optional; if they can't load, the editor still works.
     api<{ logs: PracticeLog[] }>(`/api/bloom/routines/${id}/practice`)
       .then((d) => setLogs(d.logs))
       .catch(() => setLogs([]));
   }, [id]);
+
+  /** How many of the last 5 sessions noted that this step needed someone's help. */
+  function helpCountFor(step: BloomStep): number {
+    let n = 0;
+    for (const log of (logs || []).slice(0, 5)) {
+      const hit = log.entries.find((e) => e.text && (e.text === step.text || e.text === step.textAr));
+      if (hit && NEEDS_HELP.includes(hit.support)) n++;
+    }
+    return n;
+  }
 
   /** The latest note for a step, matched by its wording (steps are re-created on save). */
   function lastNoteFor(step: BloomStep): { support: Support; date: string } | null {
@@ -83,6 +96,17 @@ export default function RoutineEditor({ id }: { id: string }) {
   }
   function removeStep(i: number) {
     setRoutine((r) => (r && r.steps.length > 1 ? { ...r, steps: r.steps.filter((_, j) => j !== i) } : r));
+    setDirty(true);
+  }
+  /** Inserts a second, empty step right after step i (same picture), to break a hard step down. */
+  function splitStep(i: number) {
+    setRoutine((r) => {
+      if (!r || r.steps.length >= 20) return r;
+      const src = r.steps[i];
+      const steps = [...r.steps];
+      steps.splice(i + 1, 0, { text: "", textAr: "", photoId: null, audioId: null, picture: src.picture, skipped: false });
+      return { ...r, steps };
+    });
     setDirty(true);
   }
   function addStep() {
@@ -170,10 +194,31 @@ export default function RoutineEditor({ id }: { id: string }) {
       </div>
 
       {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 px-4 py-3">{errorIn(error, lang)}</p>}
-      <p className="mt-4 rounded-lg bg-emerald-50 dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
-        📷 🎙️ {L.uploadNote}{" "}
-        <Link href="/bloom/safety" className="underline font-medium">{L.safetyLink}</Link>
-      </p>
+      <div ref={noteRef} className="mt-4 rounded-lg bg-emerald-50 dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 px-4 py-3 text-sm text-slate-700 dark:text-slate-300">
+        <p>
+          📷 🎙️ {L.uploadNote}{" "}
+          <Link href="/bloom/safety" className="underline font-medium">{L.safetyLink}</Link>
+        </p>
+        <label className="mt-2 flex items-start gap-2">
+          <input
+            type="checkbox"
+            checked={mediaOk}
+            disabled={mediaOk}
+            onChange={async (e) => {
+              if (!e.target.checked) return;
+              try {
+                await api("/api/bloom/consent", { method: "POST" });
+                setMediaOk(true);
+                setError("");
+              } catch (err) {
+                setError((err as Error).message);
+              }
+            }}
+            className="mt-0.5 h-5 w-5 shrink-0"
+          />
+          <span>{L.consentLabel}</span>
+        </label>
+      </div>
 
       {logs !== null && <RecentPractice logs={logs} L={L} lang={lang} />}
 
@@ -188,9 +233,16 @@ export default function RoutineEditor({ id }: { id: string }) {
             lang={lang}
             templateKey={routine.templateKey}
             last={lastNoteFor(s)}
+            helpCount={helpCountFor(s)}
+            mediaOk={mediaOk}
+            onNeedConsent={() => {
+              setError(L.consentNeeded);
+              noteRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }}
             onChange={(c) => patchStep(i, c)}
             onMove={(d) => move(i, d)}
             onRemove={() => removeStep(i)}
+            onSplit={() => splitStep(i)}
             onError={setError}
           />
         ))}
@@ -213,6 +265,9 @@ export default function RoutineEditor({ id }: { id: string }) {
           <button type="button" onClick={() => saveAndGo(`/bloom/r/${id}/print`)} className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700">
             {L.print}
           </button>
+          <button type="button" onClick={() => saveAndGo(`/bloom/r/${id}/summary`)} className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700">
+            {L.summary}
+          </button>
           <span className="text-sm text-slate-500" role="status">{!dirty && savedAt ? L.saved : ""}</span>
         </div>
       </div>
@@ -221,9 +276,12 @@ export default function RoutineEditor({ id }: { id: string }) {
 }
 
 function StepCard({
-  index, total, step, L, lang, templateKey, last, onChange, onMove, onRemove, onError,
+  index, total, step, L, lang, templateKey, last, helpCount, mediaOk, onNeedConsent, onChange, onMove, onRemove, onSplit, onError,
 }: {
   last: { support: Support; date: string } | null;
+  helpCount: number;
+  mediaOk: boolean;
+  onNeedConsent: () => void;
   index: number;
   total: number;
   step: BloomStep;
@@ -233,6 +291,7 @@ function StepCard({
   onChange: (c: Partial<BloomStep>) => void;
   onMove: (d: -1 | 1) => void;
   onRemove: () => void;
+  onSplit: () => void;
   onError: (m: string) => void;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -311,8 +370,23 @@ function StepCard({
               {L.lastTime}: {L.support[last.support]} · {shortDate(last.date, lang)}
             </span>
           )}
+          {helpCount >= 3 && (
+            <span className="ms-2 inline-block rounded-full bg-amber-50 dark:bg-amber-950 px-2 py-0.5 text-xs font-normal text-amber-900 dark:text-amber-200">
+              {L.needsHelpOften}
+            </span>
+          )}
         </span>
         <div className="flex gap-1">
+          <button
+            type="button"
+            className={`${small} ${helpCount >= 3 ? "border-amber-400 dark:border-amber-600" : ""}`}
+            onClick={onSplit}
+            disabled={total >= 20}
+            title={L.splitHint}
+            aria-label={L.splitHint}
+          >
+            ✂️ {L.splitStep}
+          </button>
           <button type="button" className={small} onClick={() => onMove(-1)} disabled={index === 0} aria-label={L.moveUp}>↑</button>
           <button type="button" className={small} onClick={() => onMove(1)} disabled={index === total - 1} aria-label={L.moveDown}>↓</button>
         </div>
@@ -325,7 +399,7 @@ function StepCard({
           </div>
           <input ref={fileRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
           <div className="mt-2 flex flex-wrap gap-1">
-            <button type="button" className={small} disabled={uploading} onClick={() => fileRef.current?.click()}>
+            <button type="button" className={small} disabled={uploading} onClick={() => (mediaOk ? fileRef.current?.click() : onNeedConsent())}>
               {step.photoId ? L.changePhoto : L.addPhoto}
             </button>
             {step.photoId && (
@@ -378,7 +452,7 @@ function StepCard({
                 <span className="text-sm text-red-700 dark:text-red-400" role="status">{L.recording}</span>
               </>
             ) : (
-              <button type="button" className={small} disabled={uploading} onClick={startRecording}>
+              <button type="button" className={small} disabled={uploading} onClick={() => (mediaOk ? startRecording() : onNeedConsent())}>
                 🎙️ {step.audioId ? L.reRecord : L.record}
               </button>
             )}

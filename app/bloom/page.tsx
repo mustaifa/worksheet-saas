@@ -6,10 +6,10 @@ import BloomHome from "@/components/bloom/BloomHome";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/site";
 
-const TITLE = "Aethel Bloom — Picture Routines for Children with Special Needs (English & Arabic)";
+const TITLE = "Aethel Bloom — Private Picture Routines for Everyday Tasks (English & Arabic)";
 const SHARE_TITLE = "Aethel Bloom — everyday routines, one small step at a time";
 const DESCRIPTION =
-  "Build calm, step-by-step picture routines with your own photos and your own voice. Practise brushing teeth, dressing, bedtime and more at home. English and Arabic. Free, no ads.";
+  "Calm, step-by-step picture routines for brushing teeth, dressing, bedtime and more, for children with special needs and any child who benefits from clear steps. Built-in pictures, your own photos and optional voice. Free, private, English and Arabic.";
 
 export const metadata: Metadata = {
   // absolute: keep "| Practice Sheet" off Bloom's title

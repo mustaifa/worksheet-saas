@@ -218,6 +218,16 @@ function FinishScreen({
       <p className="text-7xl mt-4" aria-hidden>⭐</p>
       <p className="text-3xl font-bold">{L.wellDone}</p>
 
+      {sample && (
+        <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900 p-5">
+          <h2 className="text-xl font-bold">{L.sampleEndTitle}</h2>
+          <p className="mt-1 text-slate-600 dark:text-slate-400">{L.sampleEndBody}</p>
+          <Link href="/signup?callbackUrl=/bloom" className="mt-4 inline-flex min-h-[48px] items-center px-5 rounded-xl bg-emerald-600 text-white font-semibold">
+            {L.ctaCreate}
+          </Link>
+        </div>
+      )}
+
       {!sample && state !== "closed" && (
         <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-4 text-start">
           {state === "saved" ? (
