@@ -48,7 +48,8 @@ export default function ProgressSummary({ id }: { id: string }) {
   const notes = sorted.filter((l) => l.note.trim());
 
   return (
-    <main data-bloom data-bloom-page dir={dirOf(lang)} lang={lang} className="max-w-4xl mx-auto px-6 py-8 bg-white text-slate-900 min-h-screen print:p-0">
+    <div className="min-h-screen bg-white text-slate-900">
+    <main data-bloom data-bloom-page dir={dirOf(lang)} lang={lang} className="max-w-4xl mx-auto px-6 py-8 print:p-0">
       <div className="print:hidden flex flex-wrap items-center justify-between gap-3 mb-6">
         <Link href={`/bloom/r/${id}`} className="underline">← {L.back}</Link>
         <div className="flex items-center gap-3">
@@ -121,5 +122,6 @@ export default function ProgressSummary({ id }: { id: string }) {
 
       <p className="mt-10 text-xs text-slate-500">aethelsystems.com/bloom · {fmtDate(new Date().toISOString(), lang)}</p>
     </main>
+    </div>
   );
 }

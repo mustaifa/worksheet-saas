@@ -8,7 +8,9 @@ const GradeThemeContext = createContext<GradeThemeState | null>(null);
 
 /** Bloom screens (marked with data-bloom-page) never take a worksheet grade theme. */
 function applyGrade(grade: number | null) {
-  const bloom = typeof document !== "undefined" && !!document.querySelector("[data-bloom-page]");
+  const bloom =
+    typeof document !== "undefined" &&
+    (/^\/bloom(?:\/|$)/.test(window.location.pathname) || !!document.querySelector("[data-bloom-page]"));
   if (grade === null || bloom) delete document.documentElement.dataset.grade;
   else document.documentElement.dataset.grade = String(grade);
 }
