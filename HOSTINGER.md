@@ -78,3 +78,19 @@ licence is granted and a clinician approval is recorded in `/admin/screening`.
    (Phase 1 does not store answers yet; the key is needed from Phase 2.)
 3. Tests: `npm test` (unit tests for the release gate, scoring engine, wording guard,
    encryption and teacher-invite tokens).
+
+## 7. Bloom preview features (admin only until you switch them on)
+Screening, Development Passport, tracker, Growth Plans, Bloom Guide and Expert Support.
+Every feature starts as **admin only**; change who sees each one at `/admin/bloom`.
+
+1. Neon → SQL Editor → run, in this order (both additive and safe to re-run):
+   `prisma/sql/2026-12-screening-phase1.sql`, then `prisma/sql/2026-12-bloom-preview.sql`.
+2. Environment variables, then redeploy:
+   ```
+   SCREENING_ENC_KEY    # required: encrypts questionnaire answers and uploaded reports (see section 6)
+   ANTHROPIC_API_KEY    # needed only for Bloom Guide answers
+   BLOOM_GUIDE_MODEL    # optional, defaults to ANTHROPIC_MODEL or claude-haiku-4-5-20251001
+   ```
+3. Sign in with your admin account → `/admin/bloom` → open each feature.
+   In `/admin/screening`, press "Create sample questionnaires" to test the screening flow.
+4. While previewing, use test children with made-up names only.

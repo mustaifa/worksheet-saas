@@ -20,7 +20,7 @@ type Data = {
   tracker: { daysRecorded: number; wins: number } | null;
 };
 
-const card = "rounded-2xl border border-slate-200 dark:border-slate-800 p-5 break-inside-avoid";
+const card = "min-w-0 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 break-inside-avoid";
 const btn = "px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold disabled:opacity-50";
 const field = "border border-slate-300 dark:border-slate-700 dark:bg-slate-900 rounded-lg px-3 py-2 text-sm";
 const json = (body: unknown) => ({ headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -93,7 +93,7 @@ export default function Passport() {
       {error && <p role="alert" className="mt-4 text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{error}</p>}
 
       {data && (
-        <div className="mt-6 grid gap-5 lg:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <section className={card}>
             <h2 className="font-semibold text-lg">{C.profile}</h2>
             <p className="mt-2 text-2xl"><span aria-hidden>{data.child.avatar}</span> {data.child.name}</p>
@@ -118,7 +118,7 @@ export default function Passport() {
           <section className={`${card} lg:col-span-2`}>
             <h2 className="font-semibold text-lg">{C.observations}</h2>
             <p className="text-sm text-slate-600 dark:text-slate-400">{C.observationsHelp}</p>
-            <form className="mt-3 grid gap-2 sm:grid-cols-[auto_auto_1fr_auto] print:hidden" onSubmit={(e) => { e.preventDefault(); run(() => api("/api/bloom/passport", { method: "POST", ...json({ childId, type: "observation", ...obs }) }).then(() => setObs({ ...obs, text: "" }))); }}>
+            <form className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-[auto_auto_1fr_auto] print:hidden" onSubmit={(e) => { e.preventDefault(); run(() => api("/api/bloom/passport", { method: "POST", ...json({ childId, type: "observation", ...obs }) }).then(() => setObs({ ...obs, text: "" }))); }}>
               <select aria-label={C.kinds.parent} className={field} value={obs.kind} onChange={(e) => setObs({ ...obs, kind: e.target.value })}>
                 {Object.entries(C.kinds).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
@@ -178,7 +178,7 @@ export default function Passport() {
               <input aria-label={C.reportTitle} placeholder={C.reportTitle} className={`${field} w-full`} maxLength={160} value={rep.title} onChange={(e) => setRep({ ...rep, title: e.target.value })} required />
               <div className="flex gap-2">
                 <input aria-label={C.reportAuthor} placeholder={C.reportAuthor} className={`${field} flex-1 min-w-0`} maxLength={160} value={rep.author} onChange={(e) => setRep({ ...rep, author: e.target.value })} />
-                <input type="date" aria-label={C.reportDate} className={field} value={rep.reportDate} onChange={(e) => setRep({ ...rep, reportDate: e.target.value })} />
+                <input type="date" aria-label={C.reportDate} className={`${field} min-w-0 w-40`} value={rep.reportDate} onChange={(e) => setRep({ ...rep, reportDate: e.target.value })} />
               </div>
               <div className="flex gap-2 items-center">
                 <input ref={fileRef} type="file" accept="application/pdf,image/jpeg,image/png" required className="text-sm flex-1 min-w-0" />

@@ -9,7 +9,7 @@ import ChildPicker, { useChildren } from "./ChildPicker";
 
 const EMPTY = { mood: null, anxiety: null, frustration: null, attention: null, participation: null, sleepHours: null, triggers: [] as string[], wins: "", note: "" };
 type Draft = Omit<TrackerEntry, "day">;
-const card = "rounded-2xl border border-slate-200 dark:border-slate-800 p-5";
+const card = "min-w-0 rounded-2xl border border-slate-200 dark:border-slate-800 p-5";
 
 /** Tiny bar chart: one bar per day, gaps where nothing was recorded. */
 function Bars({ series, max, label, days }: { series: (number | null)[]; max: number; label: string; days: string[] }) {
@@ -109,7 +109,7 @@ export default function Tracker() {
       {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
 
       {childId && (
-        <div className="mt-6 grid gap-5 lg:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <section className={card}>
             <label className="text-sm font-medium flex items-center gap-2">{C.day}
               <input type="date" max={today} value={day} onChange={(e) => setDay(e.target.value)} className="border border-slate-300 dark:border-slate-700 dark:bg-slate-900 rounded-lg px-2 py-1" />

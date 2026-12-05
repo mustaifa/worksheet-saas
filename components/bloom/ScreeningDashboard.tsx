@@ -11,7 +11,7 @@ type Instrument = { key: string; name: string; area: string; respondent: string 
 type Session = { id: string; respondent: string; status: string; startedAt: string; submittedAt: string | null; version: { instrument: { key: string; name: string } } };
 type Invite = { id: string; createdAt: string; expiresAt: string; instrument: string; state: string };
 
-const card = "rounded-2xl border border-slate-200 dark:border-slate-800 p-5";
+const card = "min-w-0 rounded-2xl border border-slate-200 dark:border-slate-800 p-5";
 const btn = "px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold disabled:opacity-50";
 const input = "w-full mt-1 border border-slate-300 dark:border-slate-700 dark:bg-slate-900 rounded-lg px-3 py-2";
 
@@ -141,7 +141,7 @@ export default function ScreeningDashboard({ lang }: { lang: BloomLang }) {
       )}
 
       {childId && consent && (
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <div className={card}>
             <h3 className="font-semibold text-slate-900 dark:text-white">{C.startTitle}</h3>
             {parentForms.length === 0 ? (
