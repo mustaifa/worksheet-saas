@@ -4,6 +4,7 @@ import { requireFeature } from "@/lib/bloom/features";
 import { audit, badRequest, notFound } from "@/lib/bloom/server";
 import { createInviteToken, inviteState } from "@/lib/screening/invite";
 import { gatedInstrument, hasConsent } from "@/lib/screening/store";
+import { isBirthMonth } from "@/lib/screening/age";
 import { ownChild } from "@/lib/screening/server";
 
 export const dynamic = "force-dynamic";
@@ -34,8 +35,13 @@ export async function POST(req: Request) {
   if (!child) return notFound();
   if (!(await hasConsent(auth.parentId, child.id))) return badRequest("Please give consent for this child first.");
   const lang = body.lang === "ar" ? "ar" : "en";
+  let birthMonth = child.birthMonth;
+  if (isBirthMonth(body.birthMonth) && body.birthMonth !== child.birthMonth) {
+    await prisma.childProfile.update({ where: { id: child.id }, data: { birthMonth: body.birthMonth } });
+    birthMonth = body.birthMonth;
+  }
 
-  const found = await gatedInstrument(body.instrumentKey, child, lang, auth.viewer.role === "admin");
+  const found = await gatedInstrument(body.instrumentKey, { birthMonth }, lang, auth.viewer.role === "admin");
   if ("error" in found) return NextResponse.json({ error: found.error, reasons: found.reasons }, { status: 400 });
   if (found.instrument.respondent !== "teacher") return badRequest("This questionnaire is not a teacher form.");
 

@@ -81,6 +81,13 @@ export async function gatedInstrument(key: unknown, child: { birthMonth: string 
   if (!instrument) return { error: "Unknown questionnaire." as const };
   const version = await latestPublishedVersion(instrument.id);
   const gate = releaseCheck(instrument, version, { language: lang, ageMonths: ageInMonths(child.birthMonth), viewerIsAdmin });
-  if (!gate.ok || !version) return { error: "This questionnaire is not available for this child." as const, reasons: gate.reasons };
+  if (!gate.ok || !version) {
+    const error = gate.reasons.includes("age_unknown")
+      ? "Please enter your child's birth month first."
+      : gate.reasons.includes("age_out_of_range")
+        ? "This questionnaire is not meant for your child's age."
+        : "This questionnaire is not available for this child.";
+    return { error, reasons: gate.reasons };
+  }
   return { instrument, version };
 }

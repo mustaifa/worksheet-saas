@@ -30,15 +30,22 @@ export async function GET(req: Request) {
     orderBy: { name: "asc" },
   });
 
-  const available: { key: string; name: string; area: string; respondent: string }[] = [];
+  const available: { key: string; name: string; area: string; respondent: string; needsAge?: boolean }[] = [];
   for (const inst of candidates) {
-    const version = await latestPublishedVersion(inst.id);
-    const gate = child
-      ? releaseCheck(inst, version, { language: lang, ageMonths: ageInMonths(child.birthMonth), viewerIsAdmin: auth.viewer.role === "admin" })
-      : instrumentReady(inst, version);
     if (isSampleKey(inst.key) && auth.viewer.role !== "admin") continue;
-    const langOk = !!version && version.languagesApproved.includes(lang);
-    if (gate.ok && langOk) available.push({ key: inst.key, name: inst.name, area: inst.area, respondent: inst.respondent });
+    const version = await latestPublishedVersion(inst.id);
+    if (!version || !version.languagesApproved.includes(lang)) continue;
+    if (!child) {
+      if (instrumentReady(inst, version).ok) available.push({ key: inst.key, name: inst.name, area: inst.area, respondent: inst.respondent });
+      continue;
+    }
+    const gate = releaseCheck(inst, version, { language: lang, ageMonths: ageInMonths(child.birthMonth), viewerIsAdmin: auth.viewer.role === "admin" });
+    // A child without a birth month still sees the questionnaire; the age is asked
+    // in the form and checked again when the questionnaire or teacher link is created.
+    const onlyAgeMissing = gate.reasons.length === 1 && gate.reasons[0] === "age_unknown";
+    if (gate.ok || onlyAgeMissing) {
+      available.push({ key: inst.key, name: inst.name, area: inst.area, respondent: inst.respondent, ...(onlyAgeMissing ? { needsAge: true } : {}) });
+    }
   }
   return NextResponse.json({ instruments: available });
 }

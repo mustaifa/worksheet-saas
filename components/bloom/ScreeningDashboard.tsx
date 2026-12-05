@@ -96,7 +96,7 @@ export default function ScreeningDashboard({ lang }: { lang: BloomLang }) {
       const d = await api<{ link: string }>("/api/screening/invites", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ childId, instrumentKey: key, lang }),
+        body: JSON.stringify({ childId, instrumentKey: key, lang, birthMonth: about.birthMonth || undefined }),
       });
       setNewLink(d.link);
       setCopied(false);
@@ -170,6 +170,9 @@ export default function ScreeningDashboard({ lang }: { lang: BloomLang }) {
           <div className={card}>
             <h3 className="font-semibold text-slate-900 dark:text-white">{C.teacherTitle}</h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{C.teacherHelp}</p>
+            {teacherForms.length > 0 && !child?.birthMonth && !about.birthMonth && (
+              <label className="mt-3 block text-sm">{C.birthMonth}<input type="month" className={input} value={about.birthMonth} onChange={(e) => setAbout({ ...about, birthMonth: e.target.value })} /></label>
+            )}
             {teacherForms.length === 0 ? (
               <p className="mt-2 text-sm text-slate-500">{C.noneAvailable}</p>
             ) : (
