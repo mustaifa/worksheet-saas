@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { BloomLang } from "@/lib/bloom/i18n";
 import { SCREENING_COPY } from "@/lib/screening/copy";
 import { api } from "./client";
@@ -30,6 +30,11 @@ export default function ScreeningDashboard({ lang }: { lang: BloomLang }) {
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  // Errors appear above the cards; bring them into view so a failed Start is never silent.
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [error]);
 
   const load = useCallback(async () => {
     if (!childId) return;
@@ -128,7 +133,7 @@ export default function ScreeningDashboard({ lang }: { lang: BloomLang }) {
       <div className="mt-4">
         <ChildPicker children={children} childId={childId} onChange={setChildId} label={C.chooseChild} emptyText={C.noChildren} addText={C.addChild} />
       </div>
-      {error && <p role="alert" className="mt-4 text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{error}</p>}
+      {error && <p ref={errorRef} role="alert" className="mt-4 text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{error}</p>}
 
       {childId && consent === false && (
         <div className={`${card} mt-5`}>
