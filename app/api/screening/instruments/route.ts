@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getParentId, unauthorized } from "@/lib/bloom/server";
+import { requireFeature } from "@/lib/bloom/features";
 import { ageInMonths } from "@/lib/screening/age";
 import { instrumentReady, releaseCheck } from "@/lib/screening/gate";
 import { latestPublishedVersion, ownChild } from "@/lib/screening/server";
@@ -15,8 +15,9 @@ export const dynamic = "force-dynamic";
  * (age is checked once a child is chosen).
  */
 export async function GET(req: Request) {
-  const parentId = await getParentId();
-  if (!parentId) return unauthorized();
+  const auth = await requireFeature("screening");
+  if ("response" in auth) return auth.response;
+  const parentId = auth.parentId;
 
   const url = new URL(req.url);
   const lang = url.searchParams.get("lang") === "ar" ? "ar" : "en";

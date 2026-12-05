@@ -72,6 +72,17 @@ export default async function AdminDashboard() {
 
         <div className="mb-8"><AiHealthCheck /></div>
 
+        <div className="mb-8 rounded-lg border border-emerald-200 bg-emerald-50 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-semibold text-emerald-900">Aethel Bloom preview</p>
+            <p className="text-sm text-emerald-800">Feature switches, pilot families, screening governance and the expert directory.</p>
+          </div>
+          <div className="flex gap-2">
+            <a href="/admin/bloom" className="px-3 py-1.5 rounded-md bg-emerald-700 text-white text-sm font-semibold">Open Bloom admin</a>
+            <a href="/admin/screening" className="px-3 py-1.5 rounded-md border border-emerald-700 text-emerald-800 text-sm font-semibold">Screening governance</a>
+          </div>
+        </div>
+
         <div className="overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-full text-sm">
             <thead className="bg-slate-100 text-left">

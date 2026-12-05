@@ -51,6 +51,15 @@ model User {
   screeningConsents      ScreeningConsent[]
   screeningSessions      ScreeningSession[]
   screeningInvites       ScreeningInvite[]
+
+  // Bloom preview features (each behind a switch in BloomFeatureSetting)
+  bloomPilot             Boolean   @default(false) // invited pilot family: sees features whose audience is "pilot"
+  bloomObservations      BloomObservation[]
+  bloomGoals             BloomGoal[]
+  bloomReports           BloomReport[]
+  bloomTracker           BloomTrackerEntry[]
+  bloomGrowthPlans       BloomGrowthPlan[]
+  bloomGuideLogs         BloomGuideLog[]
 }
 
 model ChildProfile {
@@ -75,6 +84,11 @@ model ChildProfile {
   screeningConsents ScreeningConsent[]
   screeningSessions ScreeningSession[]
   screeningInvites  ScreeningInvite[]
+  bloomObservations BloomObservation[]
+  bloomGoals        BloomGoal[]
+  bloomReports      BloomReport[]
+  bloomTracker      BloomTrackerEntry[]
+  bloomGrowthPlans  BloomGrowthPlan[]
 
   @@index([parentId])
 }
@@ -400,7 +414,8 @@ model ScreeningSession {
   respondent  String    // parent | teacher
   language    String    @default("en")
   status      String    @default("in_progress") // in_progress | submitted
-  answersEnc  Bytes?    // AES-256-GCM, see lib/screening/crypto.ts
+  inviteId    String?   // set for teacher sessions
+  answersEnc  Bytes?    // AES-256-GCM, see lib/screening/crypto.ts ({ answers, context })
   result      Json?     // scores only, never the answers
   startedAt   DateTime  @default(now())
   submittedAt DateTime?
@@ -429,4 +444,143 @@ model ScreeningInvite {
   version ScreeningInstrumentVersion @relation(fields: [versionId], references: [id], onDelete: Restrict)
 
   @@index([parentId])
+}
+
+// ─── Bloom preview features ────────────────────────────────────────────────
+
+/// Who can see each Bloom feature: off | admin | pilot | public. Missing row = "admin".
+model BloomFeatureSetting {
+  key       String   @id
+  audience  String   @default("admin")
+  updatedAt DateTime @updatedAt
+  updatedBy String   @default("")
+}
+
+/// Development Passport: parent observations, teacher feedback, professional notes.
+model BloomObservation {
+  id         String   @id @default(cuid())
+  parentId   String
+  childId    String
+  kind       String   // parent | teacher | professional | behaviour
+  text       String
+  observedOn String   // YYYY-MM-DD
+  createdAt  DateTime @default(now())
+
+  parent User         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child  ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@index([parentId])
+  @@index([childId])
+}
+
+/// Therapy or home goals the parent records (e.g. copied from a therapist's plan).
+model BloomGoal {
+  id        String   @id @default(cuid())
+  parentId  String
+  childId   String
+  title     String
+  detail    String   @default("")
+  source    String   @default("parent") // parent | therapist | school
+  status    String   @default("active") // active | achieved | paused
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent User         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child  ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@index([parentId])
+  @@index([childId])
+}
+
+/// Professional reports uploaded by the parent. File bytes are encrypted (lib/screening/crypto.ts).
+model BloomReport {
+  id         String   @id @default(cuid())
+  parentId   String
+  childId    String
+  title      String
+  author     String   @default("")
+  reportDate String   @default("") // YYYY-MM-DD
+  mime       String
+  dataEnc    Bytes
+  sizeBytes  Int
+  createdAt  DateTime @default(now())
+
+  parent User         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child  ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@index([parentId])
+  @@index([childId])
+}
+
+/// One day of the emotional and behavioural tracker for one child.
+model BloomTrackerEntry {
+  id            String   @id @default(cuid())
+  parentId      String
+  childId       String
+  day           String   // YYYY-MM-DD
+  mood          Int?     // 1-5
+  anxiety       Int?     // 0-3
+  frustration   Int?     // 0-3
+  sleepHours    Float?
+  attention     Int?     // 0-3
+  participation Int?     // 0-3
+  triggers      String[] @default([])
+  wins          String   @default("")
+  note          String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  parent User         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child  ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@unique([childId, day])
+  @@index([parentId])
+}
+
+/// A weekly home-support plan built from the activity library.
+model BloomGrowthPlan {
+  id        String   @id @default(cuid())
+  parentId  String
+  childId   String
+  weekStart String   // YYYY-MM-DD (Sunday)
+  focus     String[] @default([])
+  items     Json     // [{ activity, done: [bool x7], note }]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent User         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child  ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@unique([childId, weekStart])
+  @@index([parentId])
+}
+
+/// AI guidance usage: counts only, never the conversation.
+model BloomGuideLog {
+  id        String   @id @default(cuid())
+  parentId  String
+  safety    String   @default("ok") // ok | crisis_routed | output_blocked
+  createdAt DateTime @default(now())
+
+  parent User @relation(fields: [parentId], references: [id], onDelete: Cascade)
+
+  @@index([parentId, createdAt])
+}
+
+/// Expert directory. Never shown as verified unless an admin recorded the verification.
+model BloomProfessional {
+  id                String    @id @default(cuid())
+  name              String
+  role              String    // psychologist | psychiatrist | speech | occupational | special_education | behavioural
+  city              String    @default("")
+  country           String    @default("SA")
+  languages         String[]  @default([])
+  bio               String    @default("")
+  contactUrl        String    @default("")
+  verified          Boolean   @default(false)
+  verificationNotes String    @default("") // what was checked, against which register, by whom
+  verifiedAt        DateTime?
+  active            Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
 }
