@@ -6,6 +6,7 @@ import type { BloomLang } from "@/lib/bloom/i18n";
 import { SCREENING_COPY } from "@/lib/screening/copy";
 import { api } from "./client";
 import ChildPicker, { useChildren } from "./ChildPicker";
+import BirthMonthSelect from "./BirthMonthSelect";
 
 type Instrument = { key: string; name: string; area: string; respondent: string };
 type Session = { id: string; respondent: string; status: string; startedAt: string; submittedAt: string | null; version: { instrument: { key: string; name: string } } };
@@ -150,7 +151,7 @@ export default function ScreeningDashboard({ lang }: { lang: BloomLang }) {
               <>
                 <fieldset className="mt-3 space-y-3">
                   <legend className="text-sm font-medium text-slate-700 dark:text-slate-300">{C.aboutTitle}</legend>
-                  <label className="block text-sm">{C.birthMonth}<input type="month" className={input} value={about.birthMonth} onChange={(e) => setAbout({ ...about, birthMonth: e.target.value })} /></label>
+                  <BirthMonthSelect lang={lang} label={C.birthMonth} className={input} value={about.birthMonth} onChange={(v) => setAbout({ ...about, birthMonth: v })} />
                   <label className="block text-sm">{C.schoolYear}<input className={input} maxLength={40} value={about.schoolYear} onChange={(e) => setAbout({ ...about, schoolYear: e.target.value })} /></label>
                   <label className="block text-sm">{C.concerns}<textarea className={input} rows={3} maxLength={1000} value={about.concerns} onChange={(e) => setAbout({ ...about, concerns: e.target.value })} /></label>
                   <label className="block text-sm">{C.prior}<textarea className={input} rows={2} maxLength={600} value={about.priorAssessments} onChange={(e) => setAbout({ ...about, priorAssessments: e.target.value })} /></label>
@@ -170,8 +171,10 @@ export default function ScreeningDashboard({ lang }: { lang: BloomLang }) {
           <div className={card}>
             <h3 className="font-semibold text-slate-900 dark:text-white">{C.teacherTitle}</h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{C.teacherHelp}</p>
-            {teacherForms.length > 0 && !child?.birthMonth && !about.birthMonth && (
-              <label className="mt-3 block text-sm">{C.birthMonth}<input type="month" className={input} value={about.birthMonth} onChange={(e) => setAbout({ ...about, birthMonth: e.target.value })} /></label>
+            {teacherForms.length > 0 && !child?.birthMonth && (
+              <div className="mt-3">
+                <BirthMonthSelect lang={lang} label={C.birthMonth} className={input} value={about.birthMonth} onChange={(v) => setAbout({ ...about, birthMonth: v })} />
+              </div>
             )}
             {teacherForms.length === 0 ? (
               <p className="mt-2 text-sm text-slate-500">{C.noneAvailable}</p>
