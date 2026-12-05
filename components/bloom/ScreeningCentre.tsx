@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { dirOf, type BloomLang } from "@/lib/bloom/i18n";
 import { api, useBloomLang } from "./client";
+import ScreeningDashboard from "./ScreeningDashboard";
 
 type AreaKey = "adhd" | "anxiety" | "wellbeing" | "behaviour" | "learning" | "social_communication" | "sleep";
 type Area = { key: AreaKey; title: string; body: string };
@@ -145,6 +146,8 @@ export default function ScreeningCentre({ signedIn: initialSignedIn = false }: {
             {C.notDiagnosis.map((line) => <li key={line}>{line}</li>)}
           </ul>
         </section>
+
+        {signedIn && <ScreeningDashboard lang={lang} />}
 
         <section aria-labelledby="areas" className="mt-10">
           <h2 id="areas" className="text-2xl font-bold text-slate-900 dark:text-white">{C.areasTitle}</h2>

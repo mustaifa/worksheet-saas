@@ -12,7 +12,7 @@ export async function GET() {
   const children = await prisma.childProfile.findMany({
     where: { parentId },
     orderBy: { createdAt: "asc" },
-    select: { id: true, name: true, avatar: true, language: true, interests: true },
+    select: { id: true, name: true, avatar: true, language: true, interests: true, birthMonth: true },
   });
   return NextResponse.json({ children });
 }

@@ -11,6 +11,8 @@
 import { validateDefinition } from "./definition";
 
 export type GateInstrument = {
+  /** Keys starting with "sample-" are invented test questionnaires: admins only, always. */
+  key?: string;
   licenceStatus: string;
   clinicalApprover: string;
   clinicalApprovedAt: Date | string | null;
@@ -33,7 +35,8 @@ export type GateReason =
   | "definition_invalid"
   | "language_not_approved"
   | "age_unknown"
-  | "age_out_of_range";
+  | "age_out_of_range"
+  | "sample_admin_only";
 
 export type GateResult = { ok: boolean; reasons: GateReason[] };
 
@@ -54,9 +57,10 @@ export function instrumentReady(instrument: GateInstrument, version: GateVersion
 export function releaseCheck(
   instrument: GateInstrument,
   version: GateVersion | null,
-  ctx: { language: string; ageMonths: number | null },
+  ctx: { language: string; ageMonths: number | null; viewerIsAdmin?: boolean },
 ): GateResult {
   const { reasons } = instrumentReady(instrument, version);
+  if (isSampleKey(instrument.key) && !ctx.viewerIsAdmin) reasons.push("sample_admin_only");
   if (version && !version.languagesApproved.includes(ctx.language)) reasons.push("language_not_approved");
   if (ctx.ageMonths === null) reasons.push("age_unknown");
   else if (ctx.ageMonths < instrument.minAgeMonths || ctx.ageMonths > instrument.maxAgeMonths) reasons.push("age_out_of_range");
@@ -66,4 +70,9 @@ export function releaseCheck(
 /** An admin may mark an instrument "approved" only when licence and clinician approval are recorded. */
 export function canApprove(instrument: Pick<GateInstrument, "licenceStatus" | "clinicalApprover" | "clinicalApprovedAt">): boolean {
   return instrument.licenceStatus === "granted" && !!instrument.clinicalApprover.trim() && !!instrument.clinicalApprovedAt;
+}
+
+export const SAMPLE_PREFIX = "sample-";
+export function isSampleKey(key: string | undefined | null): boolean {
+  return !!key && key.startsWith(SAMPLE_PREFIX);
 }

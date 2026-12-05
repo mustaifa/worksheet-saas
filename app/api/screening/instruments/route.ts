@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireFeature } from "@/lib/bloom/features";
 import { ageInMonths } from "@/lib/screening/age";
-import { instrumentReady, releaseCheck } from "@/lib/screening/gate";
+import { instrumentReady, isSampleKey, releaseCheck } from "@/lib/screening/gate";
 import { latestPublishedVersion, ownChild } from "@/lib/screening/server";
 
 export const dynamic = "force-dynamic";
@@ -34,8 +34,9 @@ export async function GET(req: Request) {
   for (const inst of candidates) {
     const version = await latestPublishedVersion(inst.id);
     const gate = child
-      ? releaseCheck(inst, version, { language: lang, ageMonths: ageInMonths(child.birthMonth) })
+      ? releaseCheck(inst, version, { language: lang, ageMonths: ageInMonths(child.birthMonth), viewerIsAdmin: auth.viewer.role === "admin" })
       : instrumentReady(inst, version);
+    if (isSampleKey(inst.key) && auth.viewer.role !== "admin") continue;
     const langOk = !!version && version.languagesApproved.includes(lang);
     if (gate.ok && langOk) available.push({ key: inst.key, name: inst.name, area: inst.area, respondent: inst.respondent });
   }

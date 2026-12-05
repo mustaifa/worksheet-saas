@@ -28,6 +28,7 @@ const REASON_TEXT: Record<string, string> = {
   not_approved: "Status is not approved",
   no_published_version: "No published version",
   definition_invalid: "Definition has problems",
+  sample_admin_only: "Sample: admins only",
 };
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
@@ -78,6 +79,16 @@ export default function AdminScreening() {
     }
   }
 
+  async function createSample() {
+    setError("");
+    try {
+      await call("/api/admin/screening/sample", { method: "POST" });
+      load();
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
   const input = "border border-slate-300 rounded-md px-2 py-1 text-sm";
 
   return (
@@ -87,6 +98,10 @@ export default function AdminScreening() {
         An instrument reaches parents only when its licence is granted, a clinician approval is recorded, its status is approved
         and it has a valid published version in the parent&apos;s language. Record licence evidence in the notes.
       </p>
+      <div className="mt-4 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm flex flex-wrap items-center justify-between gap-3">
+        <span>Test the whole flow (parent form, teacher link, summary) with two invented SAMPLE questionnaires. Admins only; never shown to families.</span>
+        <button onClick={createSample} className="px-3 py-1.5 rounded-md bg-amber-700 text-white font-semibold">Create sample questionnaires</button>
+      </div>
       {error && <p role="alert" className="mt-4 text-red-700 bg-red-50 border border-red-200 rounded-md px-3 py-2">{error}</p>}
 
       <div className="mt-6 overflow-x-auto">
