@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * Deletes every Bloom routine, step, photo and voice clip of the signed-in
- * parent. The account and the rest of Practice Sheet are untouched.
+ * parent, and all Screening Centre data (consents, sessions, teacher invites). The account and the rest of Practice Sheet are untouched.
  * Body must be { confirm: "DELETE" } so it cannot fire by accident.
  */
 export async function POST(req: Request) {
@@ -16,10 +16,13 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   if (body.confirm !== "DELETE") return badRequest("Please confirm the deletion.");
 
-  const [routines, media] = await prisma.$transaction([
+  const [routines, media, , sessions] = await prisma.$transaction([
     prisma.bloomRoutine.deleteMany({ where: { parentId } }), // steps cascade
     prisma.bloomMedia.deleteMany({ where: { parentId } }),
+    prisma.screeningInvite.deleteMany({ where: { parentId } }),
+    prisma.screeningSession.deleteMany({ where: { parentId } }),
+    prisma.screeningConsent.deleteMany({ where: { parentId } }),
   ]);
   await audit(parentId, "bloom.delete_all", null);
-  return NextResponse.json({ ok: true, routinesDeleted: routines.count, mediaDeleted: media.count });
+  return NextResponse.json({ ok: true, routinesDeleted: routines.count, mediaDeleted: media.count, screeningSessionsDeleted: sessions.count });
 }

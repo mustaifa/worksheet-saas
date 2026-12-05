@@ -63,3 +63,18 @@ curl -fsS "https://aethelsystems.com/api/cron/trial-emails?key=YOUR_CRON_SECRET"
 - Sign in (email + Google), sign up
 - Chess `/chess`
 - Stripe checkout in test mode if paid plans are on
+
+## 6. Bloom Child Screening Centre (Phase 1)
+Nothing here shows a questionnaire to parents: every instrument stays hidden until its
+licence is granted and a clinician approval is recorded in `/admin/screening`.
+
+1. Neon → SQL Editor → run `prisma/sql/2026-12-screening-phase1.sql` (additive, safe to re-run).
+2. Add one environment variable, then redeploy:
+   ```
+   SCREENING_ENC_KEY   # 32 random bytes, base64:
+                       # node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+   ```
+   Keep a copy somewhere safe. Losing it makes stored screening answers unreadable.
+   (Phase 1 does not store answers yet; the key is needed from Phase 2.)
+3. Tests: `npm test` (unit tests for the release gate, scoring engine, wording guard,
+   encryption and teacher-invite tokens).

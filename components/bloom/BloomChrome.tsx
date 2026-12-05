@@ -24,6 +24,7 @@ export function BloomHeader({ signedIn: initialSignedIn = false }: { signedIn?: 
         </Link>
         <nav className="flex items-center gap-1 sm:gap-3 text-sm">
           <a href="/bloom#how" className="hidden sm:inline px-2 py-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">{L.navHow}</a>
+          <Link href="/bloom/screening" className="hidden sm:inline px-2 py-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">{L.navScreening}</Link>
           <Link href="/bloom/safety" className="hidden sm:inline px-2 py-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">{L.navPrivacy}</Link>
           {signedIn ? (
             <Link href="/bloom#my-routines" className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">{L.myRoutinesNav}</Link>
@@ -48,6 +49,7 @@ export function BloomFooter() {
         <p className="font-semibold text-slate-900 dark:text-white">{L.brand} <span className="font-normal text-slate-500 dark:text-slate-400">{L.bloomBy}</span></p>
         <p className="mt-1 max-w-xl">{L.footerAbout}</p>
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+          <li><Link href="/bloom/screening" className={link}>{L.navScreening}</Link></li>
           <li><Link href="/bloom/safety" className={link}>{L.footerBloomSafety}</Link></li>
           <li><Link href="/privacy" className={link}>{L.footerPrivacy}</Link></li>
           <li><Link href="/safety" className={link}>{L.footerSafety}</Link></li>

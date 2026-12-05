@@ -46,6 +46,11 @@ model User {
   bloomMedia             BloomMedia[]
   bloomAudit             BloomAuditLog[]
   bloomPracticeLogs      BloomPracticeLog[]
+
+  // Bloom Child Screening Centre
+  screeningConsents      ScreeningConsent[]
+  screeningSessions      ScreeningSession[]
+  screeningInvites       ScreeningInvite[]
 }
 
 model ChildProfile {
@@ -59,12 +64,17 @@ model ChildProfile {
   // Aethel Bloom (optional, parent-provided)
   language     String   @default("en") // "en" | "ar"
   interests    String[] @default([])
+  // Screening Centre: "YYYY-MM" only (no full birth date), used for age eligibility
+  birthMonth   String?
 
   parent       User               @relation(fields: [parentId], references: [id], onDelete: Cascade)
   rewardItems  RewardItem[]
   attempts     ChallengeAttempt[]
   claims       RewardClaim[]
   bloomRoutines BloomRoutine[]
+  screeningConsents ScreeningConsent[]
+  screeningSessions ScreeningSession[]
+  screeningInvites  ScreeningInvite[]
 
   @@index([parentId])
 }
@@ -325,4 +335,98 @@ model BloomPracticeLog {
 
   @@index([parentId])
   @@index([routineId])
+}
+
+// ─── Bloom Child Screening Centre ──────────────────────────────────────────
+// No questionnaire is shown to parents until lib/screening/gate.ts says it is
+// releasable: licence granted, clinician approval recorded, status approved,
+// language approved and the child inside the approved age range.
+
+model ScreeningInstrument {
+  id                 String    @id @default(cuid())
+  key                String    @unique // e.g. "vanderbilt-parent"
+  name               String
+  area               String    // adhd | anxiety | wellbeing | behaviour | learning | social_communication | sleep
+  respondent         String    // parent | teacher | child
+  minAgeMonths       Int
+  maxAgeMonths       Int
+  licenceStatus      String    @default("unknown") // unknown | requested | granted | refused
+  licenceNotes       String    @default("")
+  clinicalApprover   String    @default("") // name and qualification of the approving clinician
+  clinicalApprovedAt DateTime?
+  status             String    @default("draft") // draft | approved | disabled
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  versions ScreeningInstrumentVersion[]
+}
+
+model ScreeningInstrumentVersion {
+  id                String    @id @default(cuid())
+  instrumentId      String
+  version           Int
+  definition        Json      // items per language, response options, official scoring rules
+  languagesApproved String[]  @default([])
+  publishedAt       DateTime?
+  createdAt         DateTime  @default(now())
+
+  instrument ScreeningInstrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+  sessions   ScreeningSession[]
+  invites    ScreeningInvite[]
+
+  @@unique([instrumentId, version])
+}
+
+model ScreeningConsent {
+  id          String    @id @default(cuid())
+  parentId    String
+  childId     String
+  textVersion String
+  givenAt     DateTime  @default(now())
+  withdrawnAt DateTime?
+
+  parent User         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child  ChildProfile @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@index([parentId])
+  @@index([childId])
+}
+
+model ScreeningSession {
+  id          String    @id @default(cuid())
+  parentId    String
+  childId     String
+  versionId   String
+  respondent  String    // parent | teacher
+  language    String    @default("en")
+  status      String    @default("in_progress") // in_progress | submitted
+  answersEnc  Bytes?    // AES-256-GCM, see lib/screening/crypto.ts
+  result      Json?     // scores only, never the answers
+  startedAt   DateTime  @default(now())
+  submittedAt DateTime?
+
+  parent  User                       @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child   ChildProfile               @relation(fields: [childId], references: [id], onDelete: Cascade)
+  version ScreeningInstrumentVersion @relation(fields: [versionId], references: [id], onDelete: Restrict)
+
+  @@index([parentId])
+  @@index([childId])
+}
+
+model ScreeningInvite {
+  id        String    @id @default(cuid())
+  parentId  String
+  childId   String
+  versionId String
+  tokenHash String    @unique // SHA-256 of the link token; the token itself is never stored
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  parent  User                       @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  child   ChildProfile               @relation(fields: [childId], references: [id], onDelete: Cascade)
+  version ScreeningInstrumentVersion @relation(fields: [versionId], references: [id], onDelete: Restrict)
+
+  @@index([parentId])
 }
